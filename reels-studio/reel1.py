@@ -58,7 +58,7 @@ def frame(t):
         c.rect(W / 2 - 305, 585 + (1 - q) * 300, 610, 390, WHITE, r=26)
         c.text(W / 2, 650 + (1 - q) * 300, "طلب رقم 27", 50, CHAR, 800)
         pressed = tt > 0.9
-        c.pill_text(W / 2, 820 + (1 - q) * 300, "جاهز ✓" if False else "جاهز", 64, IVORY, OLIVE_D if pressed else OLIVE, padx=90)
+        c.pill_text(W / 2, 820 + (1 - q) * 300, "جاهز ✓" if False else "جاهز", 64, TEAL, (180, 215, 0) if pressed else LIME, padx=90)
         # finger
         fy = lerp(1200, 850, eo(prog(tt, 0.4, 0.9))) + (10 if pressed else 0)
         c.circle(W / 2 + 150, fy, 46, fill=SKIN[1])

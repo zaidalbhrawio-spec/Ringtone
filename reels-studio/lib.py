@@ -4,11 +4,21 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, S, FPS = 1080, 1920, 2, 30
-OLIVE = (92, 112, 72); OLIVE_D = (60, 76, 46); IVORY = (234, 229, 218); SAND = (217, 211, 189)
-CLAY = (194, 165, 124); SAGE = (207, 218, 200); CHAR = (40, 42, 36); WHITE = (255, 255, 255)
+# Official Ranneh palette: Deep Teal #004646, Electric Lime #D6FF00, Teal Grey #2A6B6B, Light Grey #F5F7F6, Charcoal #1A1A1A
+TEAL = (0, 70, 70); LIME = (214, 255, 0); TEAL_G = (42, 107, 107); LIGHT = (245, 247, 246); CHARCOAL = (26, 26, 26)
+OLIVE = TEAL; OLIVE_D = TEAL_G; IVORY = LIGHT; SAND = (208, 222, 220)
+CLAY = (196, 170, 135); SAGE = (222, 236, 233); CHAR = CHARCOAL; WHITE = (255, 255, 255)
 COLD = (150, 170, 185); RED = (190, 80, 60); SKIN = [(224, 182, 146), (198, 150, 110), (170, 120, 85), (236, 200, 168)]
 
 _fonts = {}
+_imgs = {}
+def brand(name, w):
+    k = (name, int(w))
+    if k not in _imgs:
+        im = Image.open(f"{HERE}/brand/{name}.png").convert("RGBA")
+        h = int(im.height * w / im.width)
+        _imgs[k] = im.resize((int(w * S), int(h * S)), Image.LANCZOS)
+    return _imgs[k]
 def font(size, w=800):
     k = (size, w)
     if k not in _fonts:
@@ -52,6 +62,10 @@ class C:
         y0 = y - lh * (len(lines) - 1) / 2 if anchor[1] == "m" else y
         for i, ln in enumerate(lines):
             self.d.text((x * S, (y0 + i * lh) * S), ln, font=f, fill=color, anchor=anchor, direction="rtl")
+    def img(self, name, x, y, w):
+        if w < 2: return
+        im = brand(name, w)
+        self.im.paste(im, (int(x * S - im.width / 2), int(y * S - im.height / 2)), im)
     def textw(self, s, size, w=800):
         return self.d.textlength(s, font=font(size, w), direction="rtl") / S
     def pill_text(self, x, y, s, size, fg, bg, padx=40, pady=26, r=None):
@@ -104,8 +118,7 @@ def notif(c, x, y, s=1.0, title="طلبك جاهز!", sub="تفضّل استلم
     c.rect(x - w / 2 + 6, y - h / 2 + 10, w, h, mix(CHAR, c.bg, 0.75), r=40 * s)
     c.rect(x - w / 2, y - h / 2, w, h, WHITE, r=40 * s)
     ix = x + w / 2 - 80 * s
-    c.circle(ix, y, 48 * s, fill=OLIVE)
-    bell(c, ix, y, 0.8 * s, IVORY)
+    c.img("icon", ix, y, 96 * s)
     c.text(x + w / 2 - 150 * s, y - 28 * s, title, 46 * s, CHAR, 900, anchor="rm")
     c.text(x + w / 2 - 150 * s, y + 34 * s, sub, 32 * s, (110, 110, 100), 500, anchor="rm")
 
@@ -130,7 +143,7 @@ def qr(c, x, y, s=1.0):
             corner = (i < 3 and j < 3) or (i > 7 and j < 3) or (i < 3 and j > 7)
             if corner or rng.rand() < 0.45:
                 c.rect(ox + i * cell, oy + j * cell, cell, cell, CHAR)
-    c.text(x, y - 85 * s, "رنّة", 40 * s, OLIVE, 900)
+    c.img("icon", x, y - 92 * s, 44 * s)
     c.text(x, y - 45 * s, "امسح الكود", 22 * s, CHAR, 500)
 
 def person(c, x, y, s=1.0, shirt=OLIVE, skin=SKIN[0], hair=CHAR, face="smile", look=0.0, arms=None, glasses=False):
@@ -178,21 +191,19 @@ def chair(c, x, y, s=1.0, col=CLAY):
     c.rect(x + 82 * s, y + 30 * s, 18 * s, 160 * s, mix(col, CHAR, 0.3))
 
 def logo(c, x, y, s=1.0, t=0.0, col=OLIVE):
-    rings(c, x, y - 40 * s, t, col, 3, 200 * s, 8)
-    c.circle(x, y - 40 * s, 95 * s, fill=col)
-    bell(c, x, y - 40 * s, 1.5 * s, c.bg if col != c.bg else IVORY)
-    c.text(x, y + 150 * s, "رنّة", 170 * s, col, 900)
+    rings(c, x, y - 60 * s, t, LIME if col != OLIVE else OLIVE, 3, 260 * s, 6)
+    c.img("vertical_light" if col != OLIVE else "vertical_teal", x, y + 20 * s, 380 * s)
 
 def endcard(c, t, line1, line2=None, cta="امسح الكود. واقعد مرتاح.", bg=OLIVE):
     c.rect(0, 0, W, H, bg)
     p = eo(t / 0.8)
     s = lerp(0.6, 1.0, back(t / 0.7))
-    logo(c, W / 2, 760, s, t, IVORY)
+    logo(c, W / 2, 720, s, t, IVORY)
     c.text(W / 2, 1200 + (1 - p) * 60, line1, 70, mix(bg, IVORY, p), 900)
     if line2: c.text(W / 2, 1310 + (1 - eo((t - 0.3) / 0.8)) * 60, line2, 50, mix(bg, SAGE, eo((t - 0.3) / 0.8)), 500)
     if cta:
         q = eo((t - 0.8) / 0.6)
-        if q > 0: c.pill_text(W / 2, 1560, cta, 46, mix(bg, OLIVE, q), mix(bg, IVORY, q))
+        if q > 0: c.pill_text(W / 2, 1560, cta, 46, mix(bg, TEAL, q), mix(bg, LIME, q))
 
 def caption(c, y, s, t, t0, size=68, fg=CHAR, bg=WHITE, dur=None):
     q = eo((t - t0) / 0.35)

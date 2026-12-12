@@ -42,7 +42,7 @@ def frame(t):
     qr(c, 190, 900, 0.7)
     c.rect(560, 640, 340, 250, CHAR, r=24); c.rect(575, 655, 310, 220, WHITE, r=16)
     c.text(730, 700, "طلب 41", 36, CHAR, 800)
-    c.pill_text(730, 800, "جاهز", 48, IVORY, OLIVE_D if pressed else OLIVE, padx=60)
+    c.pill_text(730, 800, "جاهز", 48, TEAL, (180, 215, 0) if pressed else LIME, padx=60)
     if pressed and u < 2.5: rings(c, 730, 800, u, OLIVE, 2, 140, 6)
     # customer comes calmly
     cx = lerp(1250, 900, eo(prog(u, 1.4, 2.6)))
