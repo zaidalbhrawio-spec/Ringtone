@@ -63,7 +63,7 @@ def frame(t):
         if u > 1.6:
             place(im, sp("١٤ شخص واقفين عالكاونتر", 54, HOT, 900), W / 2, 300, back(prog(u, 1.6, 1.9)))
         if u > 2.6:
-            lab = sp("الطاولات: فاضية", 50, LIGHT, 800); place(im, lab, W / 2, 1600, back(prog(u, 2.6, 2.9)))
+            pass
         if u > 3.6:
             place(im, sp("والكل بيسأل: جاهز؟", 54, LIGHT, 800), W / 2, 1040, back(prog(u, 3.6, 3.9)))
         return grain(im, 5, t)
@@ -84,7 +84,6 @@ def frame(t):
         im = c.frame()
         place(im, sp("نفس المحل… مع رنّة", 70, LIME, 900), W / 2, 220, back(prog(u, 0.1, 0.4)))
         if u > 3.0:
-            place(im, sp("كل واحد بيوصله إشعار لحاله", 52, LIGHT, 800), W / 2, 330, back(prog(u, 3.0, 3.3)))
             place(im, sp("الكاونتر فاضي. الطاولات مليانة.", 52, LIME, 900), W / 2, 1080, back(prog(u, 3.4, 3.7)))
         return grain(im, 5, t)
     u = t - 12.0
