@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Publish reels and stories to the rannehjo Instagram account.
 
-Uses the Instagram API with Instagram Login (graph.instagram.com).
+Uses the Instagram Graph API on graph.facebook.com (token from the Meta app's
+"API setup with Unified login" page). IG_HOST=instagram switches to graph.instagram.com.
 The access token is NOT in this repo: the cloud environment's network
-proxy adds the Authorization header to every request to graph.instagram.com.
+proxy adds the Authorization header to every request.
 
 Usage:
   python3 publish/ig_publish.py whoami
@@ -24,7 +25,11 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-API = "https://graph.instagram.com/v23.0"
+# IG_HOST=facebook uses a Facebook (EAA...) token via graph.facebook.com
+IG_HOST = os.environ.get("IG_HOST", "facebook")
+IG_USER_ID = "17841467319492967"  # rannehjo
+API = ("https://graph.facebook.com/v23.0" if IG_HOST == "facebook"
+       else "https://graph.instagram.com/v23.0")
 EXPECTED_USERNAME = "rannehjo"
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEDULE = os.path.join(HERE, "schedule.json")
@@ -56,6 +61,11 @@ def call(method, path, params=None, base=API):
 
 
 def me():
+    if IG_HOST == "facebook":
+        info = call("GET", IG_USER_ID, {"fields": "id,username"})
+        if info.get("username") != EXPECTED_USERNAME:
+            raise SystemExit(f"IG id {IG_USER_ID} is {info.get('username')!r}, not {EXPECTED_USERNAME!r}.")
+        return {"user_id": info["id"], "username": info["username"]}
     info = call("GET", "me", {"fields": "user_id,username"})
     if info.get("username") != EXPECTED_USERNAME:
         raise SystemExit(f"Token belongs to {info.get('username')!r}, "
