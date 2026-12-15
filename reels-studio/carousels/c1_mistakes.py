@@ -53,7 +53,8 @@ items=[
 for i,(n,t,s) in enumerate(items):
     im,d=base(LG,i+2)
     d.ellipse((W/2-130,300,W/2+130,560),fill=TEAL)
-    ctext(d,322,n,F(900,180),LIME)
+    nf=F(900,180); bb=d.textbbox((0,0),n,font=nf)
+    d.text((W/2-(bb[0]+bb[2])/2, 430-(bb[1]+bb[3])/2),n,font=nf,fill=LIME)
     y=ctext(d,650,t,F(900,86),TEAL,maxw=900)
     d.rectangle((W/2-60,y+30,W/2+60,y+38),fill=LIME)
     ctext(d,y+80,s,F(500,58),CH,lh=1.45,maxw=860)
