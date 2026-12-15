@@ -97,7 +97,16 @@ def already_published(post_id):
 
 
 def create_container(ig_id, post):
-    kind = post["type"]  # REEL, TRIAL_REEL or STORY
+    kind = post["type"]  # REEL, TRIAL_REEL, STORY or CAROUSEL
+    if kind == "CAROUSEL":
+        children = []
+        for url in post["image_urls"]:
+            children.append(call("POST", f"{ig_id}/media",
+                                 {"image_url": url, "is_carousel_item": "true"})["id"])
+        for c in children:
+            wait_ready(c)
+        return call("POST", f"{ig_id}/media", {"media_type": "CAROUSEL",
+                    "children": ",".join(children), "caption": post.get("caption", "")})["id"]
     params = {"video_url": post["video_url"]}
     if kind == "STORY":
         params["media_type"] = "STORIES"
