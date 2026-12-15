@@ -22,6 +22,11 @@ def ctext(d,y,txt,font,fill,lh=1.25,maxw=900):
         y+=int(font.size*lh)
     return y
 
+
+def boxtext(d,box,txt,font,fill):
+    x0,y0,x1,y1=box; bb=d.textbbox((0,0),txt,font=font,direction="rtl")
+    d.text(((x0+x1)/2-(bb[0]+bb[2])/2,(y0+y1)/2-(bb[1]+bb[3])/2),txt,font=font,fill=fill,direction="rtl")
+
 def base(bg,page,total=7):
     im=Image.new("RGB",(W,H),bg); d=ImageDraw.Draw(im)
     lg=logo.resize((90,90)); im.paste(lg,(W-90-60,60),lg)
@@ -36,7 +41,7 @@ def base(bg,page,total=7):
 # cover
 im,d=base(TEAL,1)
 d.rounded_rectangle((140,330,940,400),radius=35,fill=LIME)
-ctext(d,338,"لأصحاب الكافيهات والمطاعم",F(800,44),TEAL)
+boxtext(d,(140,330,940,400),"لأصحاب الكافيهات والمطاعم",F(800,44),TEAL)
 y=ctext(d,470,"5 أخطاء",F(900,150),LIME)
 y=ctext(d,y+10,"بتطفّش زبونك وقت الزحمة",F(900,88),LG)
 ctext(d,H-230,"احفظه وارجعله وقت الزحمة",F(800,44),LIME)
@@ -66,8 +71,8 @@ steps=["امسح QR","اقعد مرتاح","رنّة: طلبك جاهز"]
 y+=10
 for k,s in enumerate(steps):
     d.rounded_rectangle((120,y,960,y+110),radius=55,fill=TG)
-    ctext(d,y+22,s,F(800,54),LG,maxw=800); y+=145
+    boxtext(d,(120,y,960,y+110),s,F(800,54),LG); y+=145
 d.rounded_rectangle((170,H-240,910,H-130),radius=55,fill=LIME)
-ctext(d,H-222,"جرّبها ببلاش لمحلك",F(900,58),TEAL)
+boxtext(d,(170,H-240,910,H-130),"جرّبها ببلاش لمحلك",F(900,58),TEAL)
 im.save(f"{OUT}/7.jpg",quality=92)
 print("ok",OUT)
