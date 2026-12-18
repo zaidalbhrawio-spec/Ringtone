@@ -233,6 +233,34 @@
    "type": "STORY",
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/1811893e0ce38569e105bf4c72eb03e704bedcfe/stories/2026-12-17/story3.mp4",
    "caption": ""
+  },
+  {
+   "id": "2026-12-18-1200-story",
+   "amman_time": "2026-12-18T12:00",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/adc73abf83004904d548cb4ac2cb58a40a0d259e/stories/2026-12-18/story1.mp4",
+   "caption": ""
+  },
+  {
+   "id": "2026-12-18-1315-story",
+   "amman_time": "2026-12-18T13:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/adc73abf83004904d548cb4ac2cb58a40a0d259e/stories/2026-12-18/story2.mp4",
+   "caption": ""
+  },
+  {
+   "id": "2026-12-18-1600-story",
+   "amman_time": "2026-12-18T16:00",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/adc73abf83004904d548cb4ac2cb58a40a0d259e/stories/2026-12-18/story3.mp4",
+   "caption": ""
+  },
+  {
+   "id": "2026-12-18-1815-story",
+   "amman_time": "2026-12-18T18:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/adc73abf83004904d548cb4ac2cb58a40a0d259e/stories/2026-12-18/story4.mp4",
+   "caption": ""
   }
  ],
  "ig_user_id": "17841467319492967"
