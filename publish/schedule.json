@@ -408,8 +408,9 @@
    "reel": "listen-cafe",
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/2fa7d5fb14594de88af390c5bee0ca75ba8bea16/reels/3d-competitor/isma3_kafeek_ranneh_style.mp4",
    "caption": "سكّر عيونك… واسمع كافيهك 🎧\n\n«محمد! محمد!» «طلب رقم 27!» «لاتيه بارد… لمين؟» 😵💫\nوهاد صوت رنّة: الزبون قاعد مرتاح، وطلبه بيرن على تليفونه 🔔\n\nإنت شو بدك تسمع بكافيهك؟ احكيلنا بالكومنت 👇\nجرّب رنّة ببلاش لمحلك، الرابط بالبايو.\n\n#رنة #كافيهات_عمان #مطاعم_عمان #عمان #الأردن #صاحب_مشروع #باريستا",
-   "note": "3D reel approved by Zaid 20 Dec (extra 9 PM slot; 22 Dec 9 PM taken by carousel 2). Moved off 9 PM: Zaid 20 Dec wants 2 reels/day only.",
-   "moved_from": "2026-12-24-2100"
+   "note": "3D reel approved by Zaid 20 Dec (extra 9 PM slot; 22 Dec 9 PM taken by carousel 2). Moved off 9 PM: Zaid 20 Dec wants 2 reels/day only. ON HOLD 20 Dec: Zaid rejected the duotone/waveform style; task disabled until he confirms.",
+   "moved_from": "2026-12-24-2100",
+   "hold": true
   },
   {
    "id": "2026-12-31-1300",
