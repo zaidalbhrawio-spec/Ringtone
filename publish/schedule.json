@@ -372,6 +372,22 @@
    "type": "STORY",
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/f1069d509167373642d34237e3fa708fea759bda/stories/2026-12-21/story4.mp4",
    "caption": ""
+  },
+  {
+   "id": "2026-12-22-2100-c2",
+   "amman_time": "2026-12-22T21:00",
+   "type": "CAROUSEL",
+   "image_urls": [
+    "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/efb470e8b0242221de87e83621030cbff0d616cb/carousels/c2/1.jpg",
+    "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/efb470e8b0242221de87e83621030cbff0d616cb/carousels/c2/2.jpg",
+    "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/efb470e8b0242221de87e83621030cbff0d616cb/carousels/c2/3.jpg",
+    "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/efb470e8b0242221de87e83621030cbff0d616cb/carousels/c2/4.jpg",
+    "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/efb470e8b0242221de87e83621030cbff0d616cb/carousels/c2/5.jpg",
+    "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/efb470e8b0242221de87e83621030cbff0d616cb/carousels/c2/6.jpg",
+    "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/efb470e8b0242221de87e83621030cbff0d616cb/carousels/c2/7.jpg"
+   ],
+   "caption": "5 أشياء صغيرة بتخلّي زبونك يرجعلك كل يوم ☕\nاحفظ البوست 📌 وابعته لصاحب كافيه بتعرفه\nاكتب «رنّة» بالكومنت وجرّبها ببلاش لمحلك\n#رنة #كافيهات_عمان #مطاعم_عمان #صاحب_مشروع #عمان #الأردن",
+   "note": "Carousel 2 approved by Zaid 20 Dec."
   }
  ],
  "ig_user_id": "17841467319492967"
