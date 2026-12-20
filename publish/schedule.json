@@ -402,8 +402,8 @@
    "moved_from": "2026-12-23-2100"
   },
   {
-   "id": "2026-12-30-1800",
-   "amman_time": "2026-12-30T18:00",
+   "id": "hold-listen-cafe",
+   "amman_time": "HOLD",
    "type": "REEL",
    "reel": "listen-cafe",
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/2fa7d5fb14594de88af390c5bee0ca75ba8bea16/reels/3d-competitor/isma3_kafeek_ranneh_style.mp4",
@@ -505,6 +505,33 @@
    "reel": "r39_start",
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/9baeccbb00111adde036f5998efc927283e6f6ff/reels/batch-09/r39_start.mp4",
    "caption": "شو بدك عشان تشغّل رنّة بمحلك؟ 🤔\nستاند QR عالكاونتر، وكبسة «جاهز».\nوأول زبون بيستلم طلبه بلا ولا صرخة.\n\nجرّبها ببلاش لمحلك 👈 الرابط بالبايو (واتساب)\nاكتب «رنّة» بالكومنتات وبنحكيلك كيف 💬\n\n#رنة #كافيهات_عمان #مطاعم_عمان #اصحاب_المطاعم #ادارة_مطعم #كوفي_شوب #الأردن #عمان"
+  },
+  {
+   "id": "2026-12-30-1800",
+   "amman_time": "2026-12-30T18:00",
+   "type": "REEL",
+   "reel": "3d-ghayeb",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/c5ed12bd6b4995faaf4ceddb6855612dcf264569/reels/3d-competitor/zaboon_ma_raja3_3d.mp4",
+   "caption": "زبونك الدائم ما بيختفي فجأة… في سبب 👀\nرنّة بتخلّي زبونك يقعد مرتاح ويرن تليفونه لما طلبه يجهز.\nجرّبها ببلاش لمحلك، اكتب «رنّة» بالكومنت.\n\n#رنة #كافيهات_عمان #الأردن #مطاعم_عمان #صاحب_كافيه",
+   "note": "3D reel approved by Zaid 20 Dec 17:14 Amman."
+  },
+  {
+   "id": "2027-01-01-1800",
+   "amman_time": "2027-01-01T18:00",
+   "type": "REEL",
+   "reel": "3d-rateb",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/c5ed12bd6b4995faaf4ceddb6855612dcf264569/reels/3d-competitor/counter_rateb_mowazzaf_3d.mp4",
+   "caption": "احسبها معنا 🧮\n10 ثواني × 200 طلب = يومين شغل بالشهر بس نداء.\nمع رنّة موظفك إيديه للشغل بس.\nجرّبها ببلاش لمحلك، اكتب «رنّة» بالكومنت.\n\n#رنة #كافيهات_عمان #الأردن #مشاريع_صغيرة #صاحب_كافيه",
+   "note": "3D reel approved by Zaid 20 Dec 17:14 Amman."
+  },
+  {
+   "id": "2027-01-02-1300",
+   "amman_time": "2027-01-02T13:00",
+   "type": "REEL",
+   "reel": "3d-clinic-meen-eddor",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/c5ed12bd6b4995faaf4ceddb6855612dcf264569/reels/3d-competitor/meen_eddor_clinic_3d.mp4",
+   "caption": "عيادتك مش لازم تكون غرفة انتظار 🩺\nمع رنّة المريض بيعرف دوره على تليفونه وبيستنى وين ما بده.\nجرّبها ببلاش لعيادتك، اكتب «رنّة» بالكومنت.\n\n#رنة #عيادات_عمان #الأردن #عيادة #طب",
+   "note": "3D reel approved by Zaid 20 Dec 17:14 Amman."
   }
  ],
  "ig_user_id": "17841467319492967"
