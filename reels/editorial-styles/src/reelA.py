@@ -6,6 +6,8 @@ GAP=[0.3,0.25,0.3,0.3,0.3,0.7]
 S=[0.15]
 for i in range(6): S.append(S[-1]+TM[i]['dur']+GAP[i])
 END=S[6]+TM[6]['dur']+1.6
+def TB5():
+    ws=TM[5]['words']; return S[5]+(ws[-1][1] if ws else 0.72)
 def on(li,frac): return S[li]+TM[li]['dur']*frac
 def wt(li,idx,n):  # onset of word idx of n using STT if counts match
     ws=TM[li]['words']
@@ -145,8 +147,8 @@ def frame(t):
         c.paste(lens,(0,0),mask)
         sc2,bl=entry(t,s0); return zoom(c,sc2*(1+0.02*lt),blur=bl)
     if i==5:
-        n=len(TM[5]['words']); tb=S[5]+0.72
-        draw_words(c,[dict(t='والحل؟',k='L',s=84,c=CH,on=S[5])],W/2,420,t)
+        n=len(TM[5]['words']); tb=TB5()
+        draw_words(c,[dict(t='والحلّ',k='L',s=84,c=CH,on=S[5]),dict(t='اسمه',k='L',s=84,c=CH,on=S[5]+TM[5]['words'][1][1])],W/2,420,t)
         draw_words(c,[dict(t='رنّة',k='X',s=210,c=TEAL,on=tb,pop=0.4)],W/2,660,t,dur=0.3)
         up=eo(prog(t,tb+0.15,tb+0.45))
         if up>0: ImageDraw.Draw(c).line([(W/2+200*up,700),(W/2-200*up,700)],fill=LIME,width=16)
@@ -181,19 +183,18 @@ def frame(t):
         d.ellipse((205,y-38,281,y+38),fill=TEAL+(int(255*pp),)); d.polygon([(258,y),(228,y-17),(228,y+17)],fill=LIME)
     return zoom(c,lerp(1.15,1.0,eo(prog(lt,0,0.45))))
 def audio():
-    b=beat(END,bpm=96,amp=0.35)
-    v=vo_track(TM,S,END); 
-    fx=abuf(END)
-    tb=wt(0,5,7); addsig(fx,shatter(0.55),tb+0.03); addsig(fx,hit(0.7),tb)
-    for s in S[1:]: addsig(fx,whoosh(0.45,0.3),s-0.25)
-    addsig(fx,hit(0.6),S[2]+0.33); addsig(fx,hit(0.5),wt(2,1,2)+0.15); addsig(fx,shatter(0.3),wt(2,1,2)+0.15)
-    addsig(fx,paper(0.5),S[3]); addsig(fx,paper(0.4,0.6),on(3,0.36))
-    addsig(fx,whoosh(1.0,0.18),S[4]+0.3)
-    tb5=S[5]+0.72; addsig(fx,hit(0.8),tb5); addsig(fx,hit(0.6),tb5+0.48); addsig(fx,chime(0.5),tb5+0.55)
-    for k in range(4): addsig(fx,click(0.25),on(6,0.62)+k*0.125)
-    addsig(fx,chime(0.35),END-1.2)
+    b=beat(END,bpm=96,amp=0.33)
+    v=vo_track(TM,S,END); fx=abuf(END)
+    tb=wt(0,5,7); addsig(fx,shatter(0.22),tb+0.03); addsig(fx,trans('soft_hit',0.18),tb)
+    kinds=['air','slide','flick','swell','air','tape']
+    for k,s in enumerate(S[1:]): addsig(fx,trans(kinds[k],0.11),s-0.2)
+    addsig(fx,trans('soft_hit',0.16),S[2]+0.33); addsig(fx,shatter(0.15),wt(2,1,2)+0.15)
+    addsig(fx,paper(0.25),S[3]); addsig(fx,paper(0.2,0.6),S[3]+TM[3]['dur']*0.36)
+    tb5=TB5(); addsig(fx,trans('soft_hit',0.2),tb5); addsig(fx,trans('soft_hit',0.14),tb5+0.45); addsig(fx,chime(0.35),tb5+0.55)
+    for k in range(4): addsig(fx,click(0.12),on(6,0.62)+k*0.125)
+    addsig(fx,chime(0.25),END-1.2)
     m=ducked(b,v,0.55)
-    return (m+v*1.0+fx*0.8)[:int(END*SR)]
+    return (m+v*1.0+fx*0.7)[:int(END*SR)]
 if __name__=='__main__':
     out=sys.argv[1]; only=sys.argv[2:] 
     if only:

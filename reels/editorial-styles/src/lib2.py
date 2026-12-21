@@ -157,3 +157,19 @@ def vo_track(L,starts,d):
     return b
 def ducked(music,vo,amt=0.45):
     e=np.abs(vo); e=lp(e,0.0008); g=1-amt*np.clip(e/0.05,0,1); return music*g
+def trans(kind,amp=0.12):
+    """soft, varied transition sounds"""
+    from scipy.signal import lfilter
+    if kind=='air':
+        d=0.32; n=int(d*SR); t=np.arange(n)/SR; x=noise(d); x=x-lfilter([0.15],[1,-0.85],x); e=np.sin(np.pi*t/d)**3; return amp*x*e*0.6
+    if kind=='swell':
+        d=0.5; n=int(d*SR); t=np.arange(n)/SR; x=lfilter([0.06],[1,-0.94],noise(d)); e=(t/d)**2*np.exp(-(t-d)**2*0); return amp*x*e*4*np.minimum(1,(d-t)/0.03)
+    if kind=='flick':
+        d=0.12; n=int(d*SR); t=np.arange(n)/SR; x=noise(d); x=x-lfilter([0.3],[1,-0.7],x); return amp*x*np.exp(-t*45)*1.2
+    if kind=='slide':
+        d=0.4; n=int(d*SR); t=np.arange(n)/SR; x=lfilter([0.04],[1,-0.96],noise(d)); return amp*x*np.sin(np.pi*t/d)*5
+    if kind=='tape':
+        d=0.35; n=int(d*SR); t=np.arange(n)/SR; f=600*np.exp(-t*6)+120; return amp*0.5*np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*t/d)
+    if kind=='soft_hit':
+        d=0.8; n=int(d*SR); t=np.arange(n)/SR; f=48+30*np.exp(-t*20); return amp*2.2*np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*5)
+    return np.zeros(10)

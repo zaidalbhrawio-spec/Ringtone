@@ -154,17 +154,17 @@ def scene(t):
     if 0<p<1: c.alpha_composite(Image.new('RGBA',(W,H),(0,0,0,int(255*math.sin(p*math.pi)))))
     return c
 def audio():
-    b=beat(END,bpm=88,dark=True,amp=0.35); v=vo_track(TM,S,END); fx=abuf(END)
-    addsig(fx,ding(0.55),0.05); addsig(fx,hit(0.5),wt(0,2,7))
-    for k in (1,3,4): addsig(fx,whoosh(0.45,0.3),S[k]-0.25)
-    for k in (2,5): addsig(fx,whoosh(0.6,0.25,rev=True),S[k]-0.45); addsig(fx,hit(0.5),S[k])
-    for k in range(4): addsig(fx,click(0.2),S[1]+0.3+k*0.35)
-    addsig(fx,paper(0.4,0.5),S[2]+0.1); addsig(fx,hit(0.45),wt(2,9,len(TM[2]['words'])))
-    addsig(fx,chime(0.35),S[3]+0.5)
-    for k in range(5): addsig(fx,click(0.35)*1.0,S[4]+0.6+k*0.05)
-    addsig(fx,hit(0.6),wt(4,2,len(TM[4]['words'])))
-    addsig(fx,chime(0.45),on(5,0.8)); addsig(fx,ding(0.4),END-1.4)
-    m=ducked(b,v,0.55); return (m+v+fx*0.8)[:int(END*SR)]
+    b=beat(END,bpm=88,dark=True,amp=0.33); v=vo_track(TM,S,END); fx=abuf(END)
+    addsig(fx,ding(0.4),0.05); addsig(fx,trans('soft_hit',0.16),wt(0,2,len(TM[0]['words'])))
+    kinds={1:'air',2:'swell',3:'flick',4:'slide',5:'swell',6:'tape'}
+    for k,kd in kinds.items(): addsig(fx,trans(kd,0.11),S[k]-(0.45 if kd=='swell' else 0.2))
+    for k in range(4): addsig(fx,click(0.1),S[1]+0.3+k*0.35)
+    addsig(fx,paper(0.22,0.5),S[2]+0.1); addsig(fx,trans('soft_hit',0.14),wt(2,9,len(TM[2]['words'])))
+    addsig(fx,chime(0.25),S[3]+0.5)
+    for k in range(5): addsig(fx,click(0.15),S[4]+0.6+k*0.05)
+    addsig(fx,trans('soft_hit',0.18),wt(4,2,len(TM[4]['words'])))
+    addsig(fx,chime(0.35),on(5,0.8)); addsig(fx,ding(0.28),END-1.4)
+    m=ducked(b,v,0.55); return (m+v+fx*0.7)[:int(END*SR)]
 if __name__=='__main__':
     out=sys.argv[1]; only=sys.argv[2:]
     if only:

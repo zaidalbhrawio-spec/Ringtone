@@ -62,7 +62,7 @@ def camera(target_h, elev=18, lens=70, dist=None, aim_z=None):
     s=bpy.context.scene; deps=bpy.context.evaluated_depsgraph_get()
     pts=[]
     for o in s.objects:
-        if o.type=='MESH' and not o.is_shadow_catcher and o.visible_camera:
+        if o.type in ('MESH','CURVE') and not (o.type=='MESH' and o.is_shadow_catcher) and o.visible_camera:
             pts+= [o.matrix_world@Vector(c) for c in o.bound_box]
     mn=Vector((min(p.x for p in pts),min(p.y for p in pts),min(p.z for p in pts))); mx=Vector((max(p.x for p in pts),max(p.y for p in pts),max(p.z for p in pts)))
     c=(mn+mx)/2; size=max((mx-mn).x,(mx-mn).z,(mx-mn).y)
@@ -126,7 +126,49 @@ def qrstand():
     b=box('stand',0.8,0.12,1.2,(0,0,0.6),0.04,4); assign(b,mat('acr',(0.0,0.27,0.27),0,0.15))
     bpy.ops.mesh.primitive_plane_add(size=1,location=(0,-0.061,0.62),rotation=(math.radians(90),0,0)); p=bpy.context.object; p.scale=(0.62,1.02,1); bpy.ops.object.transform_apply(scale=True)
     assign(p,mat('qr',(1,1,1),tex=OUT+'qr.png'))
-JOBS={'bell':(bell,dict(elev=14)),'cup_gold':(lambda:cup(True),dict(elev=20)),'cup_white':(lambda:cup(False),dict(elev=20)),
+def phone47():
+    phone()
+    m=bpy.data.materials['scr']; m.node_tree.nodes['Image Texture'].image=bpy.data.images.load(OUT+'screen47.png')
+def brain():
+    import random; random.seed(11); m=GOLD()
+    A=(0.27,0.4,0.31)
+    def proj(p,cx):
+        q=Vector(((p.x-cx)/A[0],p.y/A[1],(p.z-0.75)/A[2])); q.normalize(); return Vector((cx+q.x*A[0],q.y*A[1],0.75+q.z*A[2]))
+    for cx in (-0.28,0.28):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=32,radius=1,location=(cx,0,0.75)); o=bpy.context.object; o.scale=(A[0]*0.93,A[1]*0.93,A[2]*0.93); smooth(o,1); assign(o,m)
+        cu=bpy.data.curves.new('g'+str(cx),'CURVE'); cu.dimensions='3D'; cu.bevel_depth=0.034; cu.bevel_resolution=4; cu.resolution_u=6
+        for k in range(70):
+            th=random.uniform(0,2*math.pi); ph=random.uniform(-1.3,1.3)
+            pt=proj(Vector((cx+math.cos(th)*math.cos(ph),math.sin(th)*math.cos(ph),0.75+math.sin(ph))),cx)
+            d=Vector((random.uniform(-1,1),random.uniform(-1,1),random.uniform(-1,1))).normalized()
+            pts=[pt]
+            for st in range(random.randint(6,12)):
+                d=(d+Vector((random.uniform(-.9,.9),random.uniform(-.9,.9),random.uniform(-.9,.9)))).normalized()
+                pt=proj(pt+d*0.06,cx); pts.append(pt)
+            sp=cu.splines.new('NURBS'); sp.points.add(len(pts)-1)
+            for i,q in enumerate(pts): sp.points[i].co=(q.x,q.y,q.z,1)
+            sp.use_endpoint_u=True; sp.order_u=3
+        ob=bpy.data.objects.new('gyri',cu); bpy.context.collection.objects.link(ob); cu.materials.append(m)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2,location=(0,0.28,0.42)); cb=bpy.context.object; cb.scale=(1.3,0.8,0.55); smooth(cb,2); assign(cb,m)
+    for o in bpy.context.scene.objects:
+        if o.type in ('MESH','CURVE'): o.rotation_euler=(0,0,math.radians(-25))
+def stopwatch():
+    m=GOLD(); 
+    b=cyl('body',0.6,0.2,(0,0,0.8),(math.radians(90),0,0)); assign(b,m)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.58,minor_radius=0.05,location=(0,-0.1,0.8),rotation=(math.radians(90),0,0)); r=bpy.context.object; smooth(r,1); assign(r,m)
+    bpy.ops.mesh.primitive_circle_add(vertices=96,radius=0.53,fill_type='NGON',location=(0,-0.105,0.8),rotation=(math.radians(90),0,0)); f=bpy.context.object
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.uv.cube_project(); bpy.ops.object.mode_set(mode='OBJECT')
+    me=f.data; uv=me.uv_layers.active
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            v=me.vertices[me.loops[li].vertex_index].co; uv.data[li].uv=(0.5+v.x/1.06,0.5+v.y/1.06)
+    fm=mat('face',(1,1,1),0,0.25); tx=fm.node_tree.nodes.new('ShaderNodeTexImage'); tx.image=bpy.data.images.load(OUT+'swface.png'); fm.node_tree.links.new(tx.outputs[0],fm.node_tree.nodes['Principled BSDF'].inputs['Base Color']); assign(f,fm)
+    g=cyl('glass',0.54,0.02,(0,-0.12,0.8),(math.radians(90),0,0)); assign(g,mat('gl',(1,1,1),0,0.02,trans=1))
+    c=cyl('crown',0.08,0.14,(0,0,1.47)); assign(c,m); c2=cyl('stem',0.045,0.12,(0,0,1.38)); assign(c2,m)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.12,minor_radius=0.025,location=(0,0,1.62),rotation=(0,math.radians(90),0)); l=bpy.context.object; smooth(l,1); assign(l,m)
+    for sx in (-1,1):
+        p=cyl('btn',0.05,0.1,(sx*0.45,0,1.27),(0,math.radians(sx*-40),0)); assign(p,m)
+JOBS={'phone47':(phone47,dict(elev=6)),'brain':(brain,dict(elev=16)),'stopwatch':(stopwatch,dict(elev=4)),'bell':(bell,dict(elev=14)),'cup_gold':(lambda:cup(True),dict(elev=20)),'cup_white':(lambda:cup(False),dict(elev=20)),
  'pager':(pager,dict(elev=8)),'phone':(phone,dict(elev=6)),'megaphone':(megaphone,dict(elev=10)),'magnifier':(magnifier,dict(elev=6)),
  'coins':(coins,dict(elev=28)),'frame':(frame,dict(elev=4)),'qrstand':(qrstand,dict(elev=6))}
 for n in (which or JOBS):
