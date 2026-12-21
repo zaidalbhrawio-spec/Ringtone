@@ -333,10 +333,12 @@ PV = [float(x) for x in os.environ.get('PREVIEW', '').split(',') if x]
 if PV:
     for t in PV: compose(int(t*FPS)).save(f'{OUT}/pv_{t:05.1f}.png')
     sys.exit()
-ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                       '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', OUT+'/video.mp4'], stdin=subprocess.PIPE)
-for fi in range(N): ff.stdin.write(compose(fi).tobytes())
-ff.stdin.close(); ff.wait()
+if os.environ.get('AUDIO_ONLY'): pass
+else:
+  ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                         '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', OUT+'/video.mp4'], stdin=subprocess.PIPE)
+  for fi in range(N): ff.stdin.write(compose(fi).tobytes())
+  ff.stdin.close(); ff.wait()
 # ---------- audio
 b = lib.buf(END+0.5)
 if ST == 'pixel':

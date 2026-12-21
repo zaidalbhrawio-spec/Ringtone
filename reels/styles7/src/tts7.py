@@ -12,12 +12,13 @@ def stt(path):
 def norm(s):
     s = re.sub(r'[\u064B-\u0652\u0670ـ]', '', s); s = re.sub(r'[^\u0621-\u064A0-9 ]', ' ', s)
     return ' '.join(s.replace('أ', 'ا').replace('إ', 'ا').replace('ة', 'ه').replace('ى', 'ي').split())
-for k in (sys.argv[1:] or R):
-    d = f'/tmp/s7/r/{k}/vo'; os.makedirs(d, exist_ok=True)
-    for i, (t, plain, _) in enumerate(R[k]['lines']):
-        mp = f'{d}/l{i}.mp3'; wav = f'{d}/t{i:02d}.wav'
-        if not os.path.exists(mp): tts(t, mp)
-        if not os.path.exists(wav):
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ac', '1', '-ar', '44100', wav], check=True)
-        tr = stt(mp); sc = difflib.SequenceMatcher(None, norm(tr), norm(t)).ratio()
-        print(k, i, round(sc, 2), '|', tr, flush=True)
+if __name__=="__main__":
+     for k in (sys.argv[1:] or R):
+        d = f'/tmp/s7/r/{k}/vo'; os.makedirs(d, exist_ok=True)
+        for i, (t, plain, _) in enumerate(R[k]['lines']):
+            mp = f'{d}/l{i}.mp3'; wav = f'{d}/t{i:02d}.wav'
+            if not os.path.exists(mp): tts(t, mp)
+            if not os.path.exists(wav):
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', '-ac', '1', '-ar', '44100', wav], check=True)
+            tr = stt(mp); sc = difflib.SequenceMatcher(None, norm(tr), norm(t)).ratio()
+            print(k, i, round(sc, 2), '|', tr, flush=True)
