@@ -29,7 +29,7 @@ def make_cream():
     a=np.full((H,W,3),(243,236,222),np.int16)+np.kron(n,np.ones((4,4),np.int16))[:H,:W,None]
     bg=Image.fromarray(a.clip(0,255).astype(np.uint8)).convert('RGBA'); d=ImageDraw.Draw(bg)
     for i,l in enumerate(['الطلب','الانتظار','الرنّة','الرجعة']): d.text((880-i*230,110),l,font=font('L',22),fill=(150,140,125),anchor='mm',direction='rtl')
-    v=Image.new('RGBA',(600,50),(0,0,0,0)); ImageDraw.Draw(v).text((0,0),'2026 . 12 . 21  —  عمّان',font=font('S',30),fill=(160,150,135),direction='rtl'); bg.alpha_composite(v.rotate(-90,expand=True),(1010,220))
+    v=Image.new('RGBA',(600,50),(0,0,0,0)); ImageDraw.Draw(v).text((0,0),'عمّان 2026',font=font('S',30),fill=(160,150,135),direction='rtl'); bg.alpha_composite(v.rotate(-90,expand=True),(1010,220))
     v=Image.new('RGBA',(500,50),(0,0,0,0)); ImageDraw.Draw(v).text((0,0),'The Ranneh Note',font=font('P',30),fill=(160,150,135)); bg.alpha_composite(v.rotate(90,expand=True),(30,200))
     return bg
 DARK=make_dark(); CREAMBG=make_cream()
@@ -136,13 +136,13 @@ def scene(t):
         draw_words(c,l1,960,760,t,align='r'); draw_words(c,l2,960,860,t,align='r'); draw_words(c,l3,960,980,t,align='r')
         ia=prog(lt,0.6,1.0)
         d.line([(120,1380),(960,1380)],fill=(120,110,95,int(200*ia)),width=1)
-        for k,(a,b) in enumerate((('الخدمة','إشعار «طلبك جاهز» على تليفون الزبون'),('لمين','كافيهات، مطاعم، عيادات'),('التجربة','ببلاش'))):
+        for k,(a,b) in enumerate((('الخدمة','إشعار طلبك جاهز على تليفون الزبون'),('لمين','كافيهات، مطاعم، عيادات'),('التجربة','ببلاش'))):
             d.text((960,1420+k*44),a,font=font('B',24),fill=(90,80,70,int(255*ia)),anchor='ra',direction='rtl'); d.text((800,1420+k*44),b,font=font('L',24),fill=(90,80,70,int(255*ia)),anchor='ra',direction='rtl')
         c=zoom(c,1+0.015*lt); return flash(c,t,s0,0.3)
     c=DARK.copy(); d=ImageDraw.Draw(c,'RGBA'); n=len(TM[6]['words'])
     lg=Image.open('/mnt/project-files/brand/vertical_light.png').convert('RGBA'); lg=lg.resize((int(lg.width*360/lg.height),360),Image.LANCZOS)
     put(c,lg,540,760,lerp(0.6,1,back(prog(lt,0,0.5))),a=prog(lt,0,0.3))
-    draw_words(c,[dict(t='اكتب',k='L',s=64,c=WH,on=wt(6,0,n)),dict(t='«رنّة»',k='X',s=84,c=TEAL,on=wt(6,1,n),hl=dict(c=LIME)),dict(t='بالكومنت',k='L',s=64,c=WH,on=wt(6,2,n))],W/2,1160,t)
+    draw_words(c,[dict(t='اكتب',k='L',s=64,c=WH,on=wt(6,0,n)),dict(t='رنّة',k='X',s=84,c=TEAL,on=wt(6,1,n),hl=dict(c=LIME)),dict(t='بالكومنت',k='L',s=64,c=WH,on=wt(6,2,n))],W/2,1160,t)
     pa=back(prog(t,wt(6,4,n),wt(6,4,n)+0.35))
     if pa>0:
         f=font('B',54); tw=f.getlength('وجرّبها ببلاش',direction='rtl'); s=lerp(0.6,1,pa)

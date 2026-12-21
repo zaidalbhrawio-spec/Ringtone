@@ -29,7 +29,7 @@ def make_cream():
     a=np.full((H,W,3),(243,236,222),np.int16)+np.kron(n,np.ones((4,4),np.int16))[:H,:W,None]
     bg=Image.fromarray(a.clip(0,255).astype(np.uint8)).convert('RGBA'); d=ImageDraw.Draw(bg)
     for i,l in enumerate(['الطلب','الانتظار','الرنّة','الرجعة']): d.text((880-i*230,110),l,font=font('L',22),fill=(150,140,125),anchor='mm',direction='rtl')
-    v=Image.new('RGBA',(600,50),(0,0,0,0)); ImageDraw.Draw(v).text((0,0),'2026 . 12 . 21  —  عمّان',font=font('S',30),fill=(160,150,135),direction='rtl'); bg.alpha_composite(v.rotate(-90,expand=True),(1010,220))
+    v=Image.new('RGBA',(600,50),(0,0,0,0)); ImageDraw.Draw(v).text((0,0),'عمّان 2026',font=font('S',30),fill=(160,150,135),direction='rtl'); bg.alpha_composite(v.rotate(-90,expand=True),(1010,220))
     v=Image.new('RGBA',(500,50),(0,0,0,0)); ImageDraw.Draw(v).text((0,0),'The Ranneh Note',font=font('P',30),fill=(160,150,135)); bg.alpha_composite(v.rotate(90,expand=True),(30,200))
     return bg
 DARK=make_dark(); CREAMBG=make_cream()
@@ -123,7 +123,7 @@ def scene(t):
     lg=Image.open('/mnt/project-files/brand/vertical_light.png').convert('RGBA'); lg=lg.resize((int(lg.width*360/lg.height),360),Image.LANCZOS)
     put(c,lg,540,760,lerp(0.6,1,back(prog(lt,0,0.5))),a=prog(lt,0,0.3))
     w=TM[5]['words']; g=lambda j,dflt: S[5]+(w[j][1] if len(w)>j else dflt)
-    draw_words(c,[dict(t='اكتب',k='L',s=64,c=WH,on=g(0,0)),dict(t='«رنّة»',k='X',s=84,c=TEAL,on=g(1,0.4),hl=dict(c=LIME)),dict(t='بالكومنت',k='L',s=64,c=WH,on=g(2,0.8))],W/2,1160,t)
+    draw_words(c,[dict(t='اكتب',k='L',s=64,c=WH,on=g(0,0)),dict(t='رنّة',k='X',s=84,c=TEAL,on=g(1,0.4),hl=dict(c=LIME)),dict(t='بالكومنت',k='L',s=64,c=WH,on=g(2,0.8))],W/2,1160,t)
     pa=back(prog(t,g(4,1.5),g(4,1.5)+0.35))
     if pa>0:
         f=font('B',54); tw=f.getlength('وجرّبها ببلاش',direction='rtl'); s=lerp(0.6,1,pa)

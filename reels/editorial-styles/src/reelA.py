@@ -28,7 +28,7 @@ def make_bg():
     for (x,y) in ((150,250),(930,250),(150,1680),(930,1680)):
         d.line([(x-12,y),(x+12,y)],fill=(130,125,115),width=1); d.line([(x,y-12),(x,y+12)],fill=(130,125,115),width=1)
     v=Image.new('RGBA',(700,40),(0,0,0,0)); ImageDraw.Draw(v).text((0,0),'RANNEH / ORDER-READY SYSTEM / AMMAN 2026',font=font('MONO',20),fill=(140,135,125)); bg.alpha_composite(v.rotate(90,expand=True),(30,600))
-    d.text((W-110,1700),'رنّة (اسم): إشعار بيوصل تليفون الزبون أول ما يجهز طلبه.',font=font('L',22),fill=(110,105,95),anchor='ra',direction='rtl')
+    d.text((W-110,1700),'رنّة: إشعار بيوصل تليفون الزبون أول ما يجهز طلبه.',font=font('L',22),fill=(110,105,95),anchor='ra',direction='rtl')
     d.text((110,1700),'FIG. 0%d',font=font('MONO',20),fill=(110,105,95),anchor='la')
     return bg
 BG=make_bg()
@@ -83,7 +83,7 @@ def frame(t):
         draw_words(c,ws,W/2,760,t)
         w3=[W_('بالموظف','X',130,CH,1,2,n)]; pos,tot=draw_words(c,w3,W/2,960,t)
         x,y,wd=pos[0]; marker_line(c,x+wd+20,x-20,925,eo(prog(t,w3[0]['on']+0.3,w3[0]['on']+0.6)),col=TEAL,w=12)
-        ImageDraw.Draw(c).text((W/2,1090),'— مش الحلّ إنك تغيّر موظفينك',font=font('L',34),fill=(110,105,95),anchor='mm',direction='rtl') if lt>0.8 else None
+        ImageDraw.Draw(c).text((W/2,1090),'مش الحلّ إنك تغيّر موظفينك',font=font('L',34),fill=(110,105,95),anchor='mm',direction='rtl') if lt>0.8 else None
         sc2,bl=entry(t,s0); return zoom(c,sc2*(1+0.03*lt),blur=bl)
     if i==2:
         n=2; draw_words(c,[W_('المشكلة','L',72,CH,2,0,n)],W/2,430,t)
@@ -171,7 +171,7 @@ def frame(t):
     put(c,sprite('qrstand',470),cx,cy+10,lerp(0.7,1,back(prog(lt,0.05,0.45))),a=ap)
     ws=TM[6]['words']; n=8
     draw_words(c,[dict(t='بدك',k='B',s=74,c=CH,on=on(6,0)),dict(t='تجرّبها',k='B',s=74,c=CH,on=on(6,0.1)),dict(t='ببلاش',k='B',s=74,c=TEAL,on=on(6,0.22)),dict(t='لمحلّك؟',k='B',s=74,c=CH,on=on(6,0.32))],W/2,380,t)
-    draw_words(c,[dict(t='اكتب',k='L',s=66,c=CH,on=on(6,0.5)),dict(t='«رنّة»',k='X',s=84,c=TEAL,on=on(6,0.6),hl=dict(c=LIME)),dict(t='بالكومنت',k='L',s=66,c=CH,on=on(6,0.72))],W/2,520,t)
+    draw_words(c,[dict(t='اكتب',k='L',s=66,c=CH,on=on(6,0.5)),dict(t='رنّة',k='X',s=84,c=TEAL,on=on(6,0.6),hl=dict(c=LIME)),dict(t='بالكومنت',k='L',s=66,c=CH,on=on(6,0.72))],W/2,520,t)
     pp=eo(prog(lt,0.4,0.8)); 
     if pp>0:
         y=1470; d.rounded_rectangle((180,y-55,900,y+55),55,fill=(255,255,255,int(255*pp)),outline=(200,195,185,int(255*pp)),width=2)
