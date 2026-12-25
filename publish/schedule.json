@@ -758,8 +758,9 @@
    "id": "2026-12-25-1815-story",
    "amman_time": "2026-12-25T18:15",
    "type": "STORY",
-   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/b8dc0889a8b3abb9d54a53a9f5ffece5ba8a39ab/stories/2026-12-25/story4.mp4",
-   "caption": ""
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/e8189c3e2675486644a7f9c1e15bfcaa90e3d072/stories/2026-12-25/story4_santa.mp4",
+   "caption": "",
+   "note": "Swapped 25 Dec to santa teaser; old one-star teaser https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/b8dc0889a8b3abb9d54a53a9f5ffece5ba8a39ab/stories/2026-12-25/story4.mp4 goes with r32 on 2027-01-09"
   },
   {
    "id": "2026-12-26-1200-story",
