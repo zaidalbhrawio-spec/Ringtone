@@ -52,3 +52,4 @@ sm=np.convolve(np.abs(vo),np.ones(4410)/4410,'same')[:len(mus)];duck=1-.62*np.cl
 mix=mus*.62*duck+sfx*.6+vo*1.0
 mix=mix[:N];mix[-int(.25*SR):]*=np.linspace(1,0,int(.25*SR));mix=np.tanh(mix*.95)
 w=wave.open('mix.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mix/np.abs(mix).max()*.95*32767).astype(np.int16).tobytes())
+m=mus[:10*SR].copy();m[-SR//2:]*=np.linspace(1,0,SR//2);w=wave.open('mus.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((m/np.abs(m).max()*.6*32767).astype(np.int16).tobytes())
