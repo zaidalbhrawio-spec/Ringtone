@@ -426,11 +426,10 @@
    "id": "2026-12-31-1800",
    "amman_time": "2026-12-31T18:00",
    "type": "REEL",
-   "reel": "3d-law_3indi_mat3am",
-   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/2938277c043c310263ce9ad6a754db6a08180fe0/reels/3d/law_3indi_mat3am.mp4",
-   "caption": "لو عندك مطعم… ليش زبونك واقف عالكاونتر يستنى طلبه؟ 🤔\n\nمع رنّة: بيمسح الكود بدون أي تطبيق، بيشوف رقم طلبه والمنيو، وبيقعد مرتاح. ولما يجهز الطلب بترنّ على تليفونه 🔔 وقبل ما يطلع بيقيّمك على جوجل بكبسة.\n\nجرّب رنّة ببلاش لمطعمك، الرابط بالبايو 👆\nاكتب «رنّة» بالكومنت وبنحكي معك.\nابعته لصاحب مطعم بتعرفه 👇\n\n#رنة #مطاعم_عمان #كافيهات_عمان #عمان #الأردن #صاحب_مشروع #مطاعم",
-   "note": "3D reel approved by Zaid 20 Dec (extra 9 PM slot). Shifted 2 days: 23/24 Dec 9 PM already taken by other approved 3D reels. Moved off 9 PM: Zaid 20 Dec wants 2 reels/day only.",
-   "moved_from": "2026-12-26-2100"
+   "reel": "newyear-2027",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/ed4cb42378b0159a02fa3a25e5603987a06ce562/reels/newyear-2027/laylet_ras_elseneh_2027.mp4",
+   "caption": "الليلة الوحيدة اللي مسموح فيها الكل يصرّخ بمحلك 🎉\n5، 4، 3، 2، 1… وأهلاً 2027!\n\nبس باقي السنة؟ موظفك مش لازم يصرّخ ولا اسم. مع رنّة بيكبس «جاهز»، وتليفون الزبون بيرنّ لحاله. بدون تطبيق وبدون أجهزة.\n\nابدأ السنة صح: شهر تجربة ببلاش لمحلك وبدون أي التزام 🎁\nاكتب «رنّة» بالكومنت وبنحكي معك 💬\n\nكل عام وإنتو بخير 💚 ابعتها لصاحب كافيه بتعرفه\n\n#رنة #راس_السنة #2027 #كافيهات_عمان #مطاعم_عمان #اصحاب_المطاعم #كوفي_شوب #عمان #الأردن",
+   "note": "New Year reel, Zaid approved 25 Dec; must publish 31 Dec only. Replaced 3d-law_3indi_mat3am (moved to 2027-01-09-1800)."
   },
   {
    "id": "2027-01-01-1300",
@@ -799,6 +798,16 @@
    "caption": "زبون كتبلك نجمة وحدة ⭐\nمش عشان القهوة… عشان استنّى 20 دقيقة وما حدا ناداه.\nمع رنّة بيقعد مرتاح، طلبه بيرنّ على تليفونه، وبعدها بيقيّمك على جوجل بكبسة.\n\nجرّبها ببلاش لمحلك 👈 الرابط بالبايو (واتساب)\nاكتب «رنّة» بالكومنتات وبنحكيلك كيف 💬\n\n#رنة #كافيهات_عمان #مطاعم_عمان #اصحاب_المطاعم #ادارة_مطعم #كوفي_شوب #الأردن #عمان",
    "note": " Swapped to 3D version (Zaid approved 22 Dec). Moved 25 Dec for santa reel.",
    "moved_from": "2026-12-25-1800"
+  },
+  {
+   "id": "2027-01-09-1800",
+   "amman_time": "2027-01-09T18:00",
+   "type": "REEL",
+   "reel": "3d-law_3indi_mat3am",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/2938277c043c310263ce9ad6a754db6a08180fe0/reels/3d/law_3indi_mat3am.mp4",
+   "caption": "لو عندك مطعم… ليش زبونك واقف عالكاونتر يستنى طلبه؟ 🤔\n\nمع رنّة: بيمسح الكود بدون أي تطبيق، بيشوف رقم طلبه والمنيو، وبيقعد مرتاح. ولما يجهز الطلب بترنّ على تليفونه 🔔 وقبل ما يطلع بيقيّمك على جوجل بكبسة.\n\nجرّب رنّة ببلاش لمطعمك، الرابط بالبايو 👆\nاكتب «رنّة» بالكومنت وبنحكي معك.\nابعته لصاحب مطعم بتعرفه 👇\n\n#رنة #مطاعم_عمان #كافيهات_عمان #عمان #الأردن #صاحب_مشروع #مطاعم",
+   "note": "3D reel approved by Zaid 20 Dec (extra 9 PM slot). Shifted 2 days: 23/24 Dec 9 PM already taken by other approved 3D reels. Moved off 9 PM: Zaid 20 Dec wants 2 reels/day only.",
+   "moved_from": "2026-12-31-1800"
   }
  ],
  "ig_user_id": "17841467319492967"
