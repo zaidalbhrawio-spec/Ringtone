@@ -8,8 +8,8 @@ W, H, FPS = 1080, 1920, 24; VD = '/tmp/lk/ny'; OUT = VD + '/out'; os.makedirs(OU
 def font(s, w=900): return ImageFont.truetype(RS + '/fonts/Tajawal-%d.ttf' % w, s)
 TEAL = (0, 70, 70); BG = (0, 67, 76); LIME = (214, 255, 0); LG = (245, 247, 246); CH = (26, 26, 26); RED = (224, 52, 43)
 P = json.load(open(VD + '/plan.json')); st, du, END, shots = P['starts'], P['durs'], P['end'], P['shots']
-CAPS = {0: ('الليلة مسموح الكل يصرّخ!', 'يصرّخ'), 2: ('بس باقي السنة… ليش موظفك بيصرّخ؟', 'بيصرّخ'), 3: ('بسنة 2027… كبسة وحدة.', '2027'),
-        4: ('وتليفون الزبون بيرنّ لحاله.', 'بيرنّ'), 5: ('كل سنة… ومحلّك أهدى.', 'أهدى')}
+CAPS = {0: ('الليلة مسموح للكل يصرّخ!', 'يصرّخ'), 2: ('بس باقي السنة… ليش موظفك بيصرّخ؟', 'بيصرّخ'), 3: ('بسنة 2027… بكبسة زرّ.', '2027'),
+        4: ('تليفون الزبون بيرنّ لحاله.', 'بيرنّ'), 5: ('كل سنة… ومحلّك أهدى.', 'أهدى')}
 CHIPS = {'NY_SHOUT': ('يا محمد! يا محمد!', 0.35, RED), 'S5': ('جاهز', 0.9, None)}
 def T(d, xy, s, f, fill, anchor='mm', **k): d.text(xy, s, font=f, fill=fill, anchor=anchor, direction='rtl', language='ar', **k)
 _d = ImageDraw.Draw(Image.new('L', (1, 1)))
