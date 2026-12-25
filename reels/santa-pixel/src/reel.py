@@ -1,12 +1,12 @@
 import sys,json,subprocess,wave
 from px import *
 FPS=24
-VO=[('0_0',3.54),('1_0',3.69),('2_0',2.74),('3_0',2.21),('4_0',3.11),('5_0',3.23),('6_1',5.09)]
-LEAD=[.35,.15,.1,.25,.15,.2,.25];TAIL=[.25,.2,.45,1.0,.75,.75,1.3]
+VO=[('0_0_0', 4.16), ('1_2_0', 3.08), ('2_0_0', 2.29), ('3_0_1', 2.46), ('4_1_0', 3.56), ('5_0_0', 4.0), ('6_0_1', 5.97)]
+LEAD=[.2,.15,.1,.25,.15,.15,.2];TAIL=[.15,.35,.6,.8,.5,.55,1.1]
 T=[0];VS=[]
 for (k,dur),a,b in zip(VO,LEAD,TAIL): VS.append(T[-1]+a);T.append(T[-1]+a+dur+b)
 TOT=T[-1]
-CAP=["بابا نويل وصل عمّان… ومعه *هدية* وحدة بس!","لكافيه صاحبه راح صوته… من كتر ما بينادي أسامي","نزل هو والغزلان قدّام الباب…","وفتحوا الهدية… *رنّة!*","*كبسة وحدة* والإشعار بيوصل عتليفون الزبون","حتى بابا نويل قعد يستنى قهوته… وهو *مرتاح*",None]
+CAP=["بابا نويل وصل عمّان… ومعه *هديّة* وحدة بسّ!","صاحب الكافيه راح صوته… من كُتر ما بينادي أسامي","نِزِل هو والغزلان قدّام الباب","وفتحوا الهديّة… *رنّة!*","*كبسة وحدة* والإشعار بيوصل على تليفون الزبون","حتّى بابا نويل قَعَد يستنّى قهوته… وهو *مرتاح*",None]
 ease=lambda t:1-(1-max(0,min(1,t)))**3
 smooth=lambda t:(lambda x:x*x*(3-2*x))(max(0,min(1,t)))
 def back_ease(t): t=max(0,min(1,t));c=1.9;return 1+(c+1)*(t-1)**3+c*(t-1)**2
@@ -124,7 +124,7 @@ def counter(im,y=330):
 OWN=dict(shirt=(96,140,180),hair=(50,34,30),beard=True,apron=True)
 OW=[person(mouth=m,arms='shout',**OWN) for m in(1,3,6)];OWt=person(tired=True,arms='down',**OWN);OWh=[person(happy=True,arms='up',**OWN),person(happy=True,**OWN)]
 BK=[back((200,90,60),(40,30,30)),back((60,90,140),(190,140,150),True),back((120,90,150),(70,44,30)),back((226,178,70),INK)]
-NM=[('أحمد!',.35,60,250),('سارة!',1.0,214,236),('أبو محمد!',1.65,66,226),('أحمد؟!',2.3,210,262),('مين طلب لاتيه؟',2.9,135,212)]
+NM=[('أحمد!',.35,60,250),('سارة!',1.0,214,236),('أبو محمد!',1.65,66,226),('أحمد؟!',2.1,210,262),('مين طلب لاتيه؟',2.55,135,212)]
 def bubble(im,cx,cy,s,sz,k):
     f=F(sz);w=int(f.getlength(s,direction='rtl'))+14;h=sz+8
     b,d=spr(w+2,h+8);d.rounded_rectangle((1,1,w,h),6,fill=WHITE);d.polygon([(w//2-4,h),(w//2+4,h),(w//2,h+5)],fill=WHITE)
@@ -135,7 +135,7 @@ def sB(t,D):
     im=INT.copy();garland_lights(im,t)
     sh=0
     act=[n for n in NM if n[1]<=t<n[1]+.45]
-    spr_=OW[2 if int(t*8)%2 else 1] if act else (OWt if t>3.45 else OW[0])
+    spr_=OW[2 if int(t*8)%2 else 1] if act else (OWt if t>3.1 else OW[0])
     if act: sh=(-1,1)[int(t*12)%2]
     put(im,spr_,80+sh,214);counter(im)
     for i,x in enumerate((24,58,96,205,232)): put(im,takeaway() if i%2 else cup(int(t*6)),x,300 if i%2 else 291)
@@ -336,7 +336,7 @@ def endlayers():
         if pill: d.rounded_rectangle((540-w/2-50,25,540+w/2+50,140),57,fill=pill)
         else: d.text((540,88),s,font=ff,fill=(4,14,26,170),stroke_width=7,stroke_fill=(4,14,26,110),**kw)
         d.text((540,88),s,font=ff,fill=c,**kw);return im
-    return out,[(tx('هدية السنة لمحلّك','Medium',62,WHITE),.3,1010),(tx('شهر كامل ببلاش','Bold',88,LIME),1.4,1110),(tx('اكتب «رنّة» بالكومنت','Bold',54,TEAL,LIME),2.9,1260)]
+    return out,[(tx('هديّة السنة لمحلّك','Medium',62,WHITE),.3,1010),(tx('شهر كامل ببلاش','Bold',88,LIME),1.4,1110),(tx('اكتب «رنّة» بالكومنت','Bold',54,TEAL,LIME),3.3,1260)]
 EL=endlayers()
 def frame(n):
     tt=n/FPS;i=max(k for k in range(7) if T[k]<=tt);t=tt-T[i];D=T[i+1]-T[i]

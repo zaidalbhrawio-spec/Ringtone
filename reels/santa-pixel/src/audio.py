@@ -47,9 +47,9 @@ add(sfx,T[4]+Rr.PRESS,noise(.05,1500,6000,70),.9)
 def chime(t):
     for i,m in enumerate((79,84,91)): add(sfx,t+i*.11,bell(m,1.3),.24)
     for i in range(4): add(sfx,t+.05+i*.12,note(38,.07,.5,2),.05)
-chime(T[4]+1.75+.38);chime(T[5]+2.12);chime(T[6]+3.0)
-sm=np.convolve(np.abs(vo),np.ones(4410)/4410,'same')[:len(mus)];duck=1-.62*np.clip(sm/.05,0,1)
-mix=mus*.62*duck+sfx*.6+vo*1.0
+chime(T[4]+1.75+.38);chime(T[5]+2.12);chime(T[6]+3.4)
+sm=np.convolve(np.abs(vo),np.ones(4410)/4410,'same')[:len(mus)];duck=1-.7*np.clip(sm/.05,0,1)
+mix=mus*.55*duck+sfx*.6+vo*1.0
 mix=mix[:N];mix[-int(.25*SR):]*=np.linspace(1,0,int(.25*SR));mix=np.tanh(mix*.95)
 w=wave.open('mix.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mix/np.abs(mix).max()*.95*32767).astype(np.int16).tobytes())
 m=mus[:10*SR].copy();m[-SR//2:]*=np.linspace(1,0,SR//2);w=wave.open('mus.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((m/np.abs(m).max()*.6*32767).astype(np.int16).tobytes())
