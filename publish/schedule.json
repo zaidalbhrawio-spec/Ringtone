@@ -508,10 +508,10 @@
    "id": "2026-12-28-1800",
    "amman_time": "2026-12-28T18:00",
    "type": "REEL",
-   "reel": "r39_start_3d",
-   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/21f3a9a1a4571be4e77d75a52382fc90cde38325/reels/follow-card/r39_start_3d_follow.mp4",
-   "caption": "تابع رنّة 🔔 كل يوم فكرة بتريّح محلك وقت الزحمة\n\nشو بدّك عشان تشغّل رنّة بمحلّك؟ 🤔\nستاند QR عالكاونتر، وكبسة «جاهز» عند الباريستا.\nوأول زبون بيستلم طلبه بلا ولا صرخة.\n\nجرّبها ببلاش لمحلك 👈 الرابط بالبايو (واتساب)\nاكتب «رنّة» بالكومنتات وبنحكيلك كيف 💬\n\n#رنة #كافيهات_عمان #مطاعم_عمان #اصحاب_المطاعم #ادارة_مطعم #كوفي_شوب #الأردن #عمان",
-   "note": " Swapped to 3D version (Zaid approved 22 Dec)."
+   "reel": "thermal-sokhon-bared",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/a57c4e81cb65dc33e3c3a209136a043e8ab65a07/reels/thermal/sokhon_w_bared_thermal_v2_follow.mp4",
+   "caption": "نفس القهوة ونفس الأكل… بس وصلوا باردين. 🥶\nالزبون ما رح يحكيلك «بردت»، رح يحكي «أكلهم مش زاكي» وما يرجع.\n\nمع رنّة، أول ما يجهز الطلب بيوصله إشعار على تليفونه، فبيستلمه سخن زي ما إنت عملته. 🔥\n\nجرّبها ببلاش لمحلك شهر كامل بدون التزام. اكتب «رنّة» بالتعليقات.\n\n#رنة #كافيهات_عمان #مطاعم_عمان #اصحاب_المطاعم #قهوة #الاردن",
+   "note": "Hot/cold thermal reel, Zaid approved 26 Dec; r39 moved to 2027-01-10-1300."
   },
   {
    "id": "2026-12-30-1800",
@@ -836,6 +836,25 @@
    "type": "STORY",
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/286ace207a8275ca85b0629df39281e70c917690/stories/2026-12-27/story4.mp4",
    "caption": ""
+  },
+  {
+   "id": "2027-01-10-1300",
+   "amman_time": "2027-01-10T13:00",
+   "type": "REEL",
+   "reel": "r39_start_3d",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/21f3a9a1a4571be4e77d75a52382fc90cde38325/reels/follow-card/r39_start_3d_follow.mp4",
+   "caption": "تابع رنّة 🔔 كل يوم فكرة بتريّح محلك وقت الزحمة\n\nشو بدّك عشان تشغّل رنّة بمحلّك؟ 🤔\nستاند QR عالكاونتر، وكبسة «جاهز» عند الباريستا.\nوأول زبون بيستلم طلبه بلا ولا صرخة.\n\nجرّبها ببلاش لمحلك 👈 الرابط بالبايو (واتساب)\nاكتب «رنّة» بالكومنتات وبنحكيلك كيف 💬\n\n#رنة #كافيهات_عمان #مطاعم_عمان #اصحاب_المطاعم #ادارة_مطعم #كوفي_شوب #الأردن #عمان",
+   "note": " Swapped to 3D version (Zaid approved 22 Dec).",
+   "moved_from": "2026-12-28-1800"
+  },
+  {
+   "id": "2027-01-03-1300",
+   "amman_time": "2027-01-03T13:00",
+   "type": "REEL",
+   "reel": "papercut-albukhar",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/a57c4e81cb65dc33e3c3a209136a043e8ab65a07/reels/papercut/albukhar_papercut_follow.mp4",
+   "caption": "هالبخار مش بس بخار… هاد طعم شغلك. ☕🍔\nالقهوة بتصير مُرّة، البطاطا بتطرى، والجبنة بتجمد. وزبونك بيحكم على اللي وصله، مش على اللي طلع من عندك.\n\nمع رنّة بيوصله إشعار أول ما يجهز طلبه، فبيستلمه سخن وبيرجع عشان الطعم.\n\nجرّبها ببلاش لمحلك شهر كامل بدون التزام. اكتب «رنّة» بالتعليقات.\n\n#رنة #كافيهات_عمان #مطاعم_عمان #اصحاب_المطاعم #قهوة #الاردن",
+   "note": "Paper-cut reel, Zaid approved 26 Dec (slot was reserved for رسالة من موظفك, never approved)."
   }
  ],
  "ig_user_id": "17841467319492967"
