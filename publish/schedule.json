@@ -653,6 +653,22 @@
    "moved_from": "2026-12-20-2100"
   },
   {
+   "id": "2026-12-29-1315-story",
+   "amman_time": "2026-12-29T13:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/9aee99434a5ad8549ed995b8fb226da4cade9202/stories/abu-karam/story_0_intro.mp4",
+   "caption": "",
+   "note": "أبو كرم highlight story"
+  },
+  {
+   "id": "2026-12-29-1320-story",
+   "amman_time": "2026-12-29T13:20",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/9aee99434a5ad8549ed995b8fb226da4cade9202/stories/abu-karam/story_1_aqaba.mp4",
+   "caption": "",
+   "note": "أبو كرم highlight story"
+  },
+  {
    "id": "2026-12-29-1800",
    "amman_time": "2026-12-29T18:00",
    "type": "REEL",
@@ -670,6 +686,14 @@
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/debbd6a61524a04ae113416ebfd2a974d8a9257d/reels/sticker-3-ideas/1_job_interview_follow.mp4",
    "caption": "تابع رنّة 🔔 كل يوم فكرة بتريّح محلك وقت الزحمة\nسلسلة أبو كرم | الحلقة 2\n\nأبو كرم بدّه موظف ينادي الطلبات… وتقدّموا 4 😅\n\n1. مغنّي أوبرا: صوته وصل لآخر الشارع، والزباين هربوا\n2. عدّاء ماراثون: لحق أول زبون وثاني زبون… ووقع\n3. حمام زاجل: أخد الطلب وما رجع\n4. رنّة: كبسة وحدة، ووصل إشعار على تليفون الزبون ✅\n\nلا بيصرّخ، ولا بيتعب، ولا بيطلب إجازة.\nجرّب رنّة بمحلّك شهر ببلاش وبدون أي التزام.\nاكتب «رنّة» بالتعليقات وبنتواصل معك 👇\n\nمين منهم بيشبه الوضع بمحلّك؟ 1 ولا 2 ولا 3؟\n\n#رنّة #كافيهات_عمان #اصحاب_المطاعم #مطاعم_الاردن #كوفي_شوب #عمان #الاردن",
    "note": "Zaid approved 28 Dec (أبو كرم), priority"
+  },
+  {
+   "id": "2026-12-30-1315-story",
+   "amman_time": "2026-12-30T13:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/9aee99434a5ad8549ed995b8fb226da4cade9202/stories/abu-karam/story_2_interview.mp4",
+   "caption": "",
+   "note": "أبو كرم highlight story"
   },
   {
    "id": "2026-12-30-1800",
@@ -779,6 +803,14 @@
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/0fd2a42ad8c42080787d0d5220ecf8abbc8eecb1/reels/sticker-man/abu_karam_follow.mp4",
    "caption": "سلسلة أبو كرم | الحلقة 3\nأبو كرم بيعمل 200 كاسة قهوة باليوم… وقهوته هو؟ صفر. ☕\n\nكل ما يصبّها: «طلبي جاهز؟»، «وين طلبي؟»، وبيرجع يلاقيها ثلج.\n\nمع رنّة، كبسة وحدة والزبون بيوصله إشعار على تليفونه. ولا صريخ ولا مناداة.\n\nجرّبها بمحلّك شهر كامل ببلاش وبدون التزام. اكتب «رنّة» بالتعليقات.\n\n#رنة #كافيهات_عمان #اصحاب_الكافيهات #مطاعم_عمان #قهوة #الاردن",
    "note": "Zaid approved 28 Dec (جدول)"
+  },
+  {
+   "id": "2027-01-05-1315-story",
+   "amman_time": "2027-01-05T13:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/9aee99434a5ad8549ed995b8fb226da4cade9202/stories/abu-karam/story_3_coffee.mp4",
+   "caption": "",
+   "note": "أبو كرم highlight story"
   },
   {
    "id": "2027-01-05-1800",
