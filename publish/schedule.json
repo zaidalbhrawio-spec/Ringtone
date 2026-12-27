@@ -857,8 +857,9 @@
    "id": "2026-12-28-1315-story",
    "amman_time": "2026-12-28T13:15",
    "type": "STORY",
-   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/3c211a593951370db397243617f502b6ee2d4925/stories/2026-12-28/story2.mp4",
-   "caption": ""
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/8e80905973c8f0aee68d8e4edc9efa4b3e7a043d/stories/2026-12-28/story2.mp4",
+   "caption": "",
+   "note": "Swapped to ghayeb teaser 28 Dec (r37 pulled)."
   },
   {
    "id": "2026-12-28-1600-story",
