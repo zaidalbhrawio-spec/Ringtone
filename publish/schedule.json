@@ -775,10 +775,10 @@
    "id": "2027-01-05-1300",
    "amman_time": "2027-01-05T13:00",
    "type": "REEL",
-   "reel": "styles7-6_clay_albaby",
-   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/21f3a9a1a4571be4e77d75a52382fc90cde38325/reels/follow-card/6_clay_albaby_follow.mp4",
-   "caption": "هاي الزبونة ما رح ترجع لكافيهك… وما رح تحكيلك ليش 👶\nصوت النداء صحّى البيبي، وطلعت وما رجعت.\nمع رنّة، الطلب بيوصل على تليفونها بهدوء.\nاكتب «رنّة» بالكومنت وجرّبها ببلاش لمحلك 👇\n#رنة #كافيهات_عمان #مطاعم_الأردن #أصحاب_المحلات #الأردن #عمان",
-   "note": "Approved by Zaid 21 Dec (re-voiced with tashkeel). 3 Jan 1 PM left free for «رسالة من موظفك». Reordered 28 Dec (Zaid: one 3D + one other style per day)."
+   "reel": "sticker-abu_karam",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/723b4c14f0ff1701d91711a57ce355248add9a7c/reels/sticker-man/abu_karam_sticker.mp4",
+   "caption": "أبو كرم بيعمل 200 كاسة قهوة باليوم… وقهوته هو؟ صفر. ☕\n\nكل ما يصبّها: «طلبي جاهز؟»، «وين طلبي؟»، وبيرجع يلاقيها ثلج.\n\nمع رنّة، كبسة وحدة والزبون بيوصله إشعار على تليفونه. ولا صريخ ولا مناداة.\n\nجرّبها بمحلّك شهر كامل ببلاش وبدون التزام. اكتب «رنّة» بالتعليقات.\n\n#رنة #كافيهات_عمان #اصحاب_الكافيهات #مطاعم_عمان #قهوة #الاردن",
+   "note": "Zaid approved 28 Dec (جدول)"
   },
   {
    "id": "2027-01-05-1800",
@@ -902,6 +902,16 @@
    "caption": "تابع رنّة 🔔 كل يوم فكرة بتريّح محلك وقت الزحمة\n\nالساعة 10 بالليل… وبيجر الكافيه بيزمّر بعزومة عيلة الزبون 😅\n\nالزبون أخده بجيبته ونسيه، وهاد سابع بيجر بيضيع هالشهر. كل واحد بـ 20 دينار.\n\nمع رنّة ما في إشي بيضيع: الزبون بيمسح الكود، والإشعار بيوصل على تليفونه 🔔\n\nجرّب رنّة ببلاش لمحلك، الرابط بالبايو 👆\nاكتب «رنّة» بالكومنت وبنحكي معك.\nابعته لصاحب كافيه بيضيعله بيجرات 👇\n\n#رنة #كافيهات_عمان #مطاعم_عمان #عمان #الأردن #صاحب_مشروع #بيجر",
    "note": "3D reel approved by Zaid 20 Dec (extra 9 PM slot). Shifted 2 days: 23/24 Dec 9 PM already taken by other approved 3D reels. Moved off 9 PM: Zaid 20 Dec wants 2 reels/day only. Reordered 28 Dec (Zaid: one 3D + one other style per day).",
    "moved_from": "2026-12-30-1300"
+  },
+  {
+   "id": "2027-01-12-1300",
+   "amman_time": "2027-01-12T13:00",
+   "type": "REEL",
+   "reel": "styles7-6_clay_albaby",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/21f3a9a1a4571be4e77d75a52382fc90cde38325/reels/follow-card/6_clay_albaby_follow.mp4",
+   "caption": "هاي الزبونة ما رح ترجع لكافيهك… وما رح تحكيلك ليش 👶\nصوت النداء صحّى البيبي، وطلعت وما رجعت.\nمع رنّة، الطلب بيوصل على تليفونها بهدوء.\nاكتب «رنّة» بالكومنت وجرّبها ببلاش لمحلك 👇\n#رنة #كافيهات_عمان #مطاعم_الأردن #أصحاب_المحلات #الأردن #عمان",
+   "note": "Approved by Zaid 21 Dec (re-voiced with tashkeel). 3 Jan 1 PM left free for «رسالة من موظفك». Reordered 28 Dec (Zaid: one 3D + one other style per day).",
+   "moved_from": "2027-01-05-1300"
   },
   {
    "id": "hold-listen-cafe",
