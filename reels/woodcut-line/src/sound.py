@@ -34,10 +34,10 @@ while T0<END-.2:
         for k in range(4): add(mu,lib.kick(.16) if k%2==0 else lib.hat(.05),T0+k*B); add(mu,lib.hat(.03),T0+(k+.5)*B)
     T0+=4*B; bar+=1
 fx=np.zeros(N)
-add(fx,scratch(3.0,2.6,.16),0); add(fx,scratch(.6,2,.10),CUT[1]-.05)
-for i,q in enumerate([P1,P2]+[P2+.95+.13*i for i in range(7)]+[P10-.05]): add(fx,tok((300,340,290,360,320,380,310,350,330,270)[i],.2 if i<2 else .13),q)
-x=env(.55); add(fx,np.sin(2*np.pi*np.cumsum(620*np.exp(-x*2.2))/SR)*np.exp(-x*3)*.09,P10+1.95)
-add(fx,scratch(2.9,5.5,.13),CUT[2]); [add(fx,tok(300+20*i,.08),w(3,4)-.25+.08*i) for i in range(7)]
+add(fx,scratch(2.75,2.8,.16),0); add(fx,scratch(.6,2,.10),CUT[1]-.05)
+for i,q in enumerate(Q+[P10-.05]): add(fx,tok((300,340,290,360,320,380,310,350,330,270)[i],.2 if i<2 else .13),q)
+x=env(.55); add(fx,np.sin(2*np.pi*np.cumsum(620*np.exp(-x*2.2))/SR)*np.exp(-x*3)*.09,FALL)
+add(fx,scratch(2.6,5.5,.13),CUT[2]); [add(fx,tok(300+20*i,.08),w(3,4)-.25+.08*i) for i in range(7)]
 add(fx,brush(.5,.42),CUT[4]-.02); add(fx,thud(.35),CUT[4]+.3)
 a=ST[4]+W_[4][2]-.1; add(fx,scratch(CUT[5]-a,9,.10),a); [add(fx,step(.3),a+.35*i) for i in range(5)]
 add(fx,brush(.25,.16),CUT[5]-.05); add(fx,lib.tick(.16,1500),SCAN+.5); add(fx,lib.pop(.16),SCAN+.58)
@@ -46,7 +46,7 @@ add(fx,brush(.3,.14),CUT[7]-.05); add(fx,lib.chime(.5),DING);
 for k in range(3): x=env(.28); add(fx,np.sin(2*np.pi*150*x)*(np.sin(2*np.pi*24*x)>0)*np.minimum(1,(.28-x)/.05)*.07,DING+k*.42)
 k=CUT[8]+.05
 while k<CUT[9]-.15: add(fx,step(.34),k); k+=.267
-add(fx,scratch(2.35,2.2,.15),CUT[9]); add(fx,scratch(.6,9,.17),CUT[10]+.05); add(fx,thud(.5),CUT[10]+.62); add(fx,lib.chime(.3),CUT[10]+.66); add(fx,lib.pop(.16),ST[9]+W_[9][4]+.4)
+add(fx,scratch(2.35,2.2,.15),CUT[9]); add(fx,scratch(.6,9,.17),CUT[10]+.05); add(fx,thud(.5),CUT[10]+.62); add(fx,lib.chime(.3),CUT[10]+.66); add(fx,lib.pop(.16),ST[9]+W_[9][4]+.85)
 vo=np.zeros(N)
 for p,s in zip(WAV,ST): f=wave.open(p); v=np.frombuffer(f.readframes(-1),np.int16)/32768; add(vo,v/np.sqrt(np.mean(v[np.abs(v)>.02]**2))*.14,s)
 e=np.clip(lp(np.abs(vo),5)*14,0,1); m=(vo+mu*1.15*(1-.5*e)+fx*(1-.35*e))*np.clip((END-t)/.8,0,1); m=np.tanh(m*1.15); m=m/np.abs(m).max()*.94

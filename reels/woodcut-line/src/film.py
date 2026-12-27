@@ -45,24 +45,24 @@ def ground(c,y,x=-60):
     c.save(); p=skia.Path(); p.moveTo(-10,H+10); p.lineTo(-10,y); [p.lineTo(i*60,y+10*math.sin(i*.8)+6*math.sin(i*2.1+1)) for i in range(20)]; p.lineTo(W+10,H+10); p.close(); c.clipPath(p,True); c.drawImage(TX['ground'],x,y-30); c.restore()
 def sky(c,x,y,k=1.,a=1.): c.save(); c.translate(x,y); c.scale(k,k); c.drawImage(TX['sky'],0,0,LIN,skia.Paint(Alphaf=a)); c.restore()
 # ---------- text
-F={False:'/tmp/w/f/Tajawal-Medium.ttf',True:'/tmp/w/f/ArefRuqaa-Bold.ttf'}; _w={}
+F={False:'/tmp/w/f/Tajawal-Medium.ttf',True:'/tmp/w/f/NotoNaskhArabic%5Bwght%5D.ttf'}; AK=1.2; _w={}
 def word(s,acc,size,c):
     k=(s,acc,size,c)
     if k not in _w:
-        f=ImageFont.truetype(F[acc],size,layout_engine=ImageFont.Layout.RAQM); x0,y0,x1,y1=f.getbbox(s,direction='rtl',anchor='ls'); im=Image.new('RGBA',(x1-x0+24,int(size*2.4)),(*c,0)); ImageDraw.Draw(im).text((12-x0,int(size*1.5)),s,font=f,fill=(*c,255),direction='rtl',anchor='ls'); _w[k]=(skia.Image.fromarray(np.array(im),colorType=skia.kRGBA_8888_ColorType),f.getlength(s,direction='rtl'))
+        f=ImageFont.truetype(F[acc],size,layout_engine=ImageFont.Layout.RAQM); acc and f.set_variation_by_axes([700]); x0,y0,x1,y1=f.getbbox(s,direction='rtl',anchor='ls'); im=Image.new('RGBA',(x1-x0+24,int(size*2.4)),(*c,0)); ImageDraw.Draw(im).text((12-x0,int(size*1.5)),s,font=f,fill=(*c,255),direction='rtl',anchor='ls'); _w[k]=(skia.Image.fromarray(np.array(im),colorType=skia.kRGBA_8888_ColorType),f.getlength(s,direction='rtl'))
     return _w[k]
 def rowtext(c,row,cx,y,t,size,fg,ac,gap=.27):
-    it=[(word(s,a,int(size*(1.36 if a else 1)),ac if a else fg),t0,a) for s,t0,a in row]; tot=sum(w for (_,w),_,_ in it)+gap*size*(len(it)-1); x=cx+tot/2
+    it=[(word(s,a,int(size*(AK if a else 1)),ac if a else fg),t0,a) for s,t0,a in row]; tot=sum(w for (_,w),_,_ in it)+gap*size*(len(it)-1); x=cx+tot/2
     for (im,w),t0,a in it:
         u=prog(t,t0,t0+.16)
-        if u>0: c.drawImage(im,x-w-12,y-int(size*(1.36 if a else 1))*1.5//1+14*(1-eo(u)),skia.SamplingOptions(),skia.Paint(Alphaf=eo(u)))
+        if u>0: c.drawImage(im,x-w-12,y-int(size*(AK if a else 1))*1.5//1+14*(1-eo(u)),skia.SamplingOptions(),skia.Paint(Alphaf=eo(u)))
         x-=w+gap*size
 def caption(c,t):
     for rows,a,b in CAPS:
         if a-.02<=t<b:
-            n=next(i for i in range(len(CUT)) if i==len(CUT)-1 or t<CUT[i+1]); dk=n in (4,7,8); fg=CREAM if dk else INK; ac=LIME if dk else (RED if t<CUT[4] else TEAL)
+            n=next(i for i in range(len(CUT)) if i==len(CUT)-1 or t<CUT[i+1]); dk=n in (7,8) or (n==4 and t>=CUT[4]+.42); fg=CREAM if dk else INK; ac=LIME if dk else (RED if t<CUT[4]+.42 else TEAL)
             y=330 if len(rows)>1 else 385
-            for i,r in enumerate(rows): rowtext(c,r,540,y+i*112,t,70,fg,ac)
+            for i,r in enumerate(rows): rowtext(c,r,540,y+i*116,t,74,fg,ac)
 # ---------- the line
 def P_draw():
     s=np.linspace(0,1,900); x=1200-1010*s; y=1330+16*np.sin(s*19); e=np.clip((s-.36)/.5,0,1); w=np.sin(np.pi*e)**2; th=e*2*np.pi*3
@@ -78,10 +78,10 @@ LOGO=np.vstack([seg((313,1200),(314,330),60).astype(float),bez((314,330),(314,21
 # ---------- scenes
 def hand(c,n,x,y,k=1.9,rot=0): im=I[n]; h=im.height()*k/2; img(c,n,x,y,h,rot,(196/1280,590/720))
 def s_draw(c,t):
-    bg(c); u=.2+.8*eio(prog(t,-.3,3.05))**.9; p=cutlen(PD,u); rope(c,p,'red',30,n=60); x,y=p[-1]; w=1 if u<.999 else 0; lift=eo(prog(t,3.1,3.6)); hand(c,'hand_red',x+lift*90,y-lift*40+3*math.sin(t*31)*w,1.06,1.6*math.sin(t*9)*w)
-Q=[P1,P2]+[P2+.95+.13*i for i in range(7)]; QX=[250,336,420,502,584,668,752,834,912]; QN=[0,1,4,3,5,6,2,8,9]
+    bg(c); u=.2+.8*eio(prog(t,-.35,2.7))**.9; p=cutlen(PD,u); rope(c,p,'red',30,n=60); x,y=p[-1]; w=1 if u<.999 else 0; lift=eo(prog(t,2.72,3.1)); hand(c,'hand_red',x+lift*90,y-lift*40+3*math.sin(t*31)*w,1.06,1.6*math.sin(t*9)*w)
+QX=[250,336,420,502,584,668,752,834,912]; QN=[0,1,4,3,5,6,2,8,9]
 def s_queue(c,t):
-    bg(c); z=1+.75*(1-eio(prog(t,P2+.5,P2+1.9)))
+    bg(c); z=1+.75*(1-eio(prog(t,P2+.35,P2+1.45)))
     if t>P10+.2: z=1
     c.save(); c.translate(120,1240); c.scale(z,z); c.translate(-120,-1240); sky(c,-120,560,.95,.9*prog(t,CUT[1],CUT[1]+.5))
     c.drawRect(skia.Rect.MakeLTRB(-900,1240,2200,2600),skia.Paint(Shader=SH['paper'])) if 0 else None
@@ -90,17 +90,17 @@ def s_queue(c,t):
     f=lambda X:float(np.interp(X,x,y))
     img(c,'barista1',84,1180,300,0,(.5,.9)); fillpoly(c,[(-60,1128),(164,1128),(164,1234),(-60,1234)],'olive',1.5); inkline(c,[(-60,1126),(178,1126)],14); inkline(c,[(164,1130),(164,1232)],9); [inkline(c,[(20+i*48,1142),(18+i*48,1226)],4) for i in range(3)]
     for i,(q,X0,nm) in enumerate(zip(Q,QX,QN)):
-        if t>q-.08: u=prog(t,q-.08,q+.22); sw=math.sin(t*2.1+i*1.7)*.8; img(c,f'stand{nm}',X0,f(X0)-8-60*(1-eo(u)),330*(.96+.04*back(u)),sw,a=clamp(u*3),sy=.8+.2*back(u))
+        if t>q-.08: u=prog(t,q-.08,q+.22); sw=math.sin(t*2.1+i*1.7)*.8; img(c,f'stand{nm}',X0,f(X0)-8-60*(1-eo(u)),372*(.96+.04*back(u)),sw,a=clamp(u*3),sy=.8+.2*back(u))
     wax(c,poly(lp),'red',26,1)
     if t>P10-.05:                                            # number 10 has nowhere to stand
-        a=prog(t,P10-.05,P10+.25); g=max(0,t-(P10+1.95)); w=eio(prog(t,P10+.9,P10+1.95)); X0=992-4*w; img(c,'stand7' if 0 else 'stand4',X0+g*130,f(992)-6-50*(1-eo(a))+1500*g*g,330,(5*math.sin(t*16)*w*(g==0)+16*w)+150*g,(.5,1.),True,a=clamp(a*3))
+        a=prog(t,P10-.05,P10+.25); g=max(0,t-(FALL)); w=eio(prog(t,FALL-.95,FALL)); X0=992-4*w; img(c,'stand7' if 0 else 'stand4',X0+g*130,f(992)-6-50*(1-eo(a))+1500*g*g,372,(5*math.sin(t*16)*w*(g==0)+16*w)+150*g,(.5,1.),True,a=clamp(a*3))
     c.restore()
 M=(560,905)                                                  # mouth
 def P_shout():
     a=np.vstack([seg(M,(640,880),10),bez((640,880),(760,820),(900,960),(860,1060),60)]); k=knot(770,1010,330,1500,13,.6); g=np.linspace(0,1,len(k))[:,None]; c0=np.array([770,1010]); k=c0+(k-c0)*(.45+1.5*g**1.4); return smooth(np.vstack([a,k]),41)
 PS=P_shout()
 def s_shout(c,t):
-    bg(c); sky(c,-100,560,1.,.8); T0=CUT[2]; u=prog(t,T0,T0+3.0); sh=math.sin(t*38)*3*(t<T0+1.6); rope(c,cutlen(PS,.03+.97*u**1.15),'red',27,n=110,seed=2)
+    bg(c); sky(c,-100,560,1.,.8); T0=CUT[2]; u=prog(t,T0,T0+2.6); sh=math.sin(t*38)*3*(t<T0+1.6); rope(c,cutlen(PS,.03+.97*u**1.15),'red',27,n=110,seed=2)
     img(c,'barista0',330+sh,1560,1000*(1+.02*math.sin(t*19)*(t<T0+1.6)),-1+1.2*math.sin(t*12)*(t<T0+1.6)); fillpoly(c,[(-20,1535),(1100,1535),(1100,1960),(-20,1960)],'ink',2); inkline(c,[(-20,1532),(1100,1532)],20); [inkline(c,[(-10+i*62,1575+9*(i%3)),(-26+i*62,1930)],2.4,(96,86,72)) for i in range(19)]
 KN=smooth(np.vstack([seg((-60,1500),(150,1330),50),bez((150,1330),(260,1240),(300,1180),(330,1100),40),knot(540,880,330,1500,12,2.)]),35)
 def s_knot(c,t):
@@ -129,10 +129,10 @@ def screen(kind,t):                                          # phone screen art 
         if 0<u<1: wax(c,poly([(30,y),(454,y)]),'teal',13,2,1.5)
         if f>0: cc=skia.Path(); cc.addCircle(242,450,150*back(f)); c.drawPath(cc,skia.Paint(Shader=SH['teal'],PathEffect=skia.DiscretePathEffect.Make(12,3,G.b))); wax(c,poly(cutlen(np.array([(170.,455),(225,510),(322,395)]),prog(t,SCAN+.56,SCAN+.75))),'lime',30,3)
     else:
-        on=prog(t,DING-.05,DING+.12); c.clear(col(INK if on==0 else LIME)); on or c.drawPaint(skia.Paint(Shader=SH['ink'])); on and c.drawPaint(skia.Paint(Shader=SH['lime'])); on or rowtext(c,[('عم',0,False),('نجهّز',0,False),('طلبك',0,False)],242,480,t,54,CREAM,LIME); on or [c.drawCircle(242+(j-1)*44,560,9,skia.Paint(Color=col(CREAM,.35+.65*(int(t*4)%3==j)),AntiAlias=True)) for j in range(3)]
+        on=prog(t,DING-.05,DING+.12); c.clear(col(INK if on==0 else LIME)); on or c.drawPaint(skia.Paint(Shader=SH['ink'])); on and c.drawPaint(skia.Paint(Shader=SH['lime'])); on or rowtext(c,[('بنجهز',0,False),('طلبك',0,False)],242,480,t,60,CREAM,LIME); on or [c.drawCircle(242+(j-1)*44,560,9,skia.Paint(Color=col(CREAM,.35+.65*(int(t*4)%3==j)),AntiAlias=True)) for j in range(3)]
         if on>0:
             c.save(); c.translate(242,455); v=back(on); c.scale(v,v); c.rotate(9*math.sin((t-DING)*30)*math.exp(-(t-DING)*1.6)); b=skia.Path(); b.moveTo(-105,60); b.cubicTo(-70,20,-80,-20,-72,-60); b.cubicTo(-62,-125,62,-125,72,-60); b.cubicTo(80,-20,70,20,105,60); b.close(); c.drawPath(b,skia.Paint(Shader=SH['teal'],AntiAlias=True,PathEffect=skia.DiscretePathEffect.Make(10,2,G.b))); wax(c,poly([(-112,62),(112,62)]),'teal',20,4); b2=skia.Path(); b2.addCircle(0,98,20); c.drawPath(b2,skia.Paint(Shader=SH['teal'])); c.restore()
-            rowtext(c,[('طلبك',DING+.1,False),('جاهز',DING+.2,False)],242,700,t,72,TEAL,TEAL)
+            rowtext(c,[('طلبك',DING+.1,True),('جاهز',DING+.2,True)],242,700,t,72,TEAL,TEAL)
     s.flushAndSubmit(); return a[...,:3] if skia.kN32_ColorType==skia.kRGBA_8888_ColorType else a[...,[2,1,0]]
 SRC=np.float32([[0,0],[484,0],[484,980],[0,980]]); DST=np.float32([[950,62],[1434,99],[1358,1081],[874,1044]])
 def phone(c,t,kind,x,y,k,rot,hl=None):
@@ -151,9 +151,11 @@ def s_sit(c,t):
         if q>0: img(c,f'sit{n}',x,y-6,285*(.9+.1*back(q)),.5*math.sin(t*2+i),a=clamp(q*3),sy=.75+.25*back(q))
 def s_ding(c,t):
     c.drawImage(TX['teald'],0,0); T0=CUT[7]; d=t-DING; sh=math.sin(d*60)*math.exp(-d*2.2)*5 if d>0 else 0
+    c.save(); c.clipRect(skia.Rect.MakeLTRB(-50,520,1130,2000),True)              # keep the rings off the caption
     for j in range(5):
         r=(d*330-j*150)
         if d>0 and 0<r: a=clamp(1.3-r/900); p=skia.Path(); p.addCircle(520,1110,300+r); a>0 and wax(c,p,'lime',15*a+3,j+8,5,a)
+    c.restore()
     e=eo(prog(t,T0-.05,T0+.35)); phone(c,t,'bell',500+sh*2,1130+80*(1-e),.98,-3+sh,CREAM)
 def s_walk(c,t):
     T0=CUT[8]; u=eio(prog(t,T0-.1,CUT[9]-.1)); z=1+.10*u; c.save(); c.translate(540,900); c.scale(z,z); c.translate(-540,-900); a,b,y0,y1=330,750,640,1180
@@ -174,9 +176,14 @@ def s_card(c,t):
     b=skia.Path(); b.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(LX,LY,648,648),118,118)); u=prog(t,T0+.05,T0+.6)     # scribble the square in, the line turns lime
     c.save(); c.clipPath(b,True); g=np.vstack([[(LX-60+(i//2+i%2)*62-(0 if i%2 else 0)+(330 if i%2==0 else -330),LY-20 if i%2==0 else LY+668)] for i in range(-12,34)]).astype(float); u>0 and wax(c,poly(cutlen(g,u)),'teal',92,3,4); wax(c,poly(logo_pts()),'lime' if u>.35 else 'teal',73,9,2.,cap=skia.Paint.kButt_Cap); c.restore(); c.restore()
     v=eo(prog(t,T0+.45,T0+.7)); k=300/WMI.width(); c.save(); c.translate(540-150,1020+16*(1-v)); c.scale(k,k); c.drawImage(WMI,0,0,LIN,skia.Paint(Alphaf=v)); c.restore()
-    s=ST[9]+np.array(W_[9]); rowtext(c,[("جرّبها",s[0],False),("ببلاش",s[1],True),("لمحلّك",s[2],False)],540,1290,t,68,INK,TEAL); rowtext(c,[("شهر",s[3],False),("كامل",s[4],False),("بدون",s[4]+.12,False),("التزام",s[4]+.2,False)],540,1385,t,50,INK,TEAL)
-    e=back(prog(t,s[4]+.35,s[4]+.65))
-    if e>0: c.save(); c.translate(540,1492); c.scale(e,e); r=skia.Path(); r.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-300,-50,600,100),46,46)); c.drawPath(r,skia.Paint(Color=col(INK),AntiAlias=True,PathEffect=skia.DiscretePathEffect.Make(10,2.4,G.b))); rowtext(c,[("اكتب",0,False),("رنّة",0,False),("بالتعليقات",0,False)],0,16,t,48,CREAM,LIME); c.restore()
+def card_text(c,t):                                          # drawn after the rough print pass so the Arabic stays clean
+    s=ST[9]+np.array(W_[9]); rowtext(c,[("جرّبها",s[0],False),("بمحلك",s[1],False)],540,1275,t,74,INK,TEAL); rowtext(c,[("شهر",s[2],False),("كامل",s[3],False),("ببلاش",s[4],True)],540,1378,t,74,INK,TEAL)
+    rowtext(c,[("وبدون",s[4]+.45,False),("أي",s[4]+.5,False),("التزام",s[4]+.55,False)],540,1452,t,46,INK,TEAL); e=back(prog(t,PILL,PILL+.3))
+    if e>0: c.save(); c.translate(540,1540); c.scale(e,e); rowtext(c,[("اكتب",0,False),("رنّة",0,True),("بالتعليقات",0,False)],0,17,t,50,CREAM,LIME); c.restore()
+PILL=ST[9]+W_[9][4]+.85
+def pill(c,t):
+    e=back(prog(t,PILL,PILL+.3))
+    if e>0: c.save(); c.translate(540,1540); c.scale(e,e); r=skia.Path(); r.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-310,-52,620,104),48,48)); c.drawPath(r,skia.Paint(Color=col(INK),AntiAlias=True,PathEffect=skia.DiscretePathEffect.Make(10,2.4,G.b))); c.restore()
 SC=[s_draw,s_queue,s_shout,s_knot,s_pull,s_scan,s_sit,s_ding,s_walk,s_logo,s_card]
 _m={}
 def warp(b):                                                  # shared rough print edge, re-drawn every boil step
@@ -186,10 +193,12 @@ def warp(b):                                                  # shared rough pri
 def frame(f):
     t=f/FPS; G.f=f; G.b=(f//4)%4; n=max(i for i in range(len(SC)) if t>=CUT[i]-1e-6); a=np.zeros((H,W,4),np.uint8); s=skia.Surface(a); c=s.getCanvas()
     w=prog(t,CUT[4],CUT[4]+.42) if n==4 else 1
-    SC[3 if w<1 else n](c,CUT[4]-.001 if 0 else t) if n!=4 or w<1 else SC[4](c,t)
-    caption(c,t); s.flushAndSubmit(); o=a[...,:3] if skia.kN32_ColorType==skia.kRGBA_8888_ColorType else a[...,[2,1,0]]; o=np.ascontiguousarray(o)
-    if w<1: k=(WIPE<w*255).astype(np.uint8)*255; cv2.copyTo(INKBG,k,o)
-    m=warp(G.b); return cv2.remap(o,m[0],m[1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).tobytes()
+    z=1+.05*prog(t,CUT[n],CUT[n+1]) if n in (2,5,6,7) else 1; c.save(); c.translate(540,1050); c.scale(z,z); c.translate(-540,-1050)      # slow push in
+    SC[3 if w<1 else n](c,t); c.restore(); n==10 and pill(c,t); s.flushAndSubmit(); o=a[...,:3] if skia.kN32_ColorType==skia.kRGBA_8888_ColorType else a[...,[2,1,0]]; o=np.ascontiguousarray(o)
+    m=warp(G.b); o=cv2.cvtColor(cv2.remap(o,m[0],m[1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE),cv2.COLOR_RGB2RGBA)
+    s=skia.Surface(o,colorType=skia.kRGBA_8888_ColorType); c=s.getCanvas(); card_text(c,t) if n==10 else caption(c,t); s.flushAndSubmit(); o=np.ascontiguousarray(o[...,:3])
+    if w<1: cv2.copyTo(INKBG,(WIPE<w*255).astype(np.uint8)*255,o)            # the brush also covers the old caption
+    return o.tobytes()
 def init(): pass
 if __name__=='__main__':
     if sys.argv[1]=='still':
