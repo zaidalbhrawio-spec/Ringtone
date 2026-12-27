@@ -11,7 +11,7 @@ def paper(d,g): n=int(d*SR); e=np.sin(np.pi*np.linspace(0,1,n))**1.4*np.interp(n
 def air(d,g,a,b): n=int(d*SR); x=rng.normal(0,1,n); m=np.linspace(0,1,n); return (f(x,a)*(1-m)+f(x,b)*m)*np.sin(np.pi*m)**2*g
 def bub(g,p=1.): n=int(.11*SR); t=np.arange(n)/SR; return g*np.sin(2*np.pi*np.cumsum(p*(330+2600*t))/SR)*np.exp(-t*34)*np.minimum(1,t/.004)
 def blip(g,fr): n=int(.3*SR); t=np.arange(n)/SR; return g*np.sin(2*np.pi*fr*t)*np.exp(-t*16)*np.minimum(1,t/.003)
-vo=np.zeros(N); V={k:rd(f'/tmp/w/a/{k}.wav') for k in 'BD'}
+vo=np.zeros(N); V={k:rd(f'/tmp/w/a/{k}.wav') for k in 'BDE'}
 g={k:.115/np.sqrt(np.mean(v[np.abs(v)>.02]**2)) for k,v in V.items()}
 for k,s,a,b,_ in SEG:
     x=V[s][int(a*SR):int(b*SR)].copy()*g[s]; n=int(.018*SR); x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n); add(vo,x,AT[k])
@@ -44,7 +44,7 @@ add(fx,paper(.25,.09),w('ice',20.74)-.12)
 for i,q in enumerate((784,988,1175)): add(fx,blip(.07,q),w('try',1.95)+i*.07)
 add(fx,lib.tick(.2,1100),w('press',22.95)); add(fx,blip(.06,660),w('press',22.95)+.02)
 add(fx,lib.chime(.30),w('notif',24.52)); add(fx,paper(.3,.09),A['noA']-.1)
-for k,q in (('noA',26.4),('noB',27.34)): add(fx,air(.18,.13,1500,4500),w(k,q)+.03); add(fx,air(.18,.11,2500,1200),w(k,q)+.17)
+for k,q in (('noA',1.72),('noB',2.58)): add(fx,air(.18,.13,1500,4500),w(k,q)+.03); add(fx,air(.18,.11,2500,1200),w(k,q)+.17)
 add(fx,paper(.3,.08),A['today']-.1); add(fx,air(.6,.13,400,3500),A['hot']-.2)
 for i,q in enumerate((523,659,784,1047)): add(fx,blip(.08,q),w('hot',31.26)+.03+i*.075)
 add(fx,air(.45,.11,1800,300),A['cta1']-.25); add(fx,lib.chime(.16),A['cta1']-.05); add(fx,bub(.15),A['cta2']+1.2)

@@ -182,7 +182,7 @@ def frame(t):
         for i,(x,s,r) in enumerate(((150,.62,-14),(250,.46,8),(330,.34,-8),(960,.62,14),(860,.48,-6),(775,.34,9))): draw(S,SP['leaf'],x,1480,s=s,rot=r+3*math.sin(t*1.6+i))
         m=np.zeros((H,W),'uint8'); o=back(pr(t,c['watch'],.38),1.3); r=int(290*max(.02,o)); cy=int(1130+10*math.sin(u*2.3)); [cv2.circle(m,(int(px+d),cy),r,255,-1,cv2.LINE_AA) for d in (-190,190)]
         D=BG['d'].copy(); rim=cv2.dilate(m,np.ones((3,3),'uint8'),iterations=7); D[rim>0]=(12,30,30); M=cv2.merge([m]*3); C=cv2.add(cv2.multiply(S,M,scale=1/255),cv2.multiply(D,255-M,scale=1/255))
-        words(C,t,[('خلّينا',c['watch']+.25),('نراقبه…',w('watch',7.9))],470,74,CREAM)
+        words(C,t,[('خلّينا',c['watch']+.25),('نراقبه…',w('watch',.52))],470,74,CREAM)
     elif t<c['qs']:
         man(C,t,'pour',c['eight'],x=640); p=back(pr(t,c['eight']+.05,.35)); clock(C,t,8,0,225,760,.92,-5+1.5*math.sin(t*2),max(.02,p)); words(C,t,[('صبّ',w('eight',9.8)),],Y1); hl(C,t,'قهوته',w('eight',10.08),Y2); 
         if t>w('eight',9.95): steam(C,t,690,930,.75)
@@ -233,12 +233,12 @@ def frame(t):
         words(C,t,[('والزبون',c['notif']+.06),('بيوصله',w('notif',24.04))],Y1-20); hl(C,t,'إشعار على تليفونه',g,Y2-18,size=92)
     elif t<c['today']:
         man(C,t,'stand',c['no'],amp=12)
-        for n,x,k,tt in (('n1',225,'noA',26.4),('n2',860,'noB',27.34)):
+        for n,x,k,tt in (('n1',225,'noA',1.72),('n2',860,'noB',2.58)):
             t0=w(k,tt); popin(C,t,n,c['no']+.05,x,700 if n=='n1' else 760,rot=-5 if n=='n1' else 6); p=eo(pr(t,t0+.05,.2)); yb=700 if n=='n1' else 760
             if p>0:
                 q=(int(x-150),int(yb-70)); cv2.line(C,q,(int(q[0]+300*p),int(q[1]+140*p)),(214,64,52),15,cv2.LINE_AA); p2=eo(pr(t,t0+.17,.2))
                 if p2>0: cv2.line(C,(int(x+150),int(yb-70)),(int(x+150-300*p2),int(yb-70+140*p2)),(214,64,52),15,cv2.LINE_AA)
-        words(C,t,[('ولا صريخ،',w('noA',26.2)),('ولا نداء',w('noB',27.15))],Y1+40,74)
+        words(C,t,[('ولا صريخ،',w('noA',1.5)),('ولا مناداة',w('noB',2.4))],Y1+40,74)
     elif t<c['cta']:
         hot=w('hot',31.26); k=eo(pr(t,A['hot']-.1,.35)); C=rays(t,(226,246,140),(243,248,205)) if k>=1 else cv2.addWeighted(rays(t,(226,246,140),(243,248,205)),k,BG['p'],1-k,0)
         if t<A['hot']: man(C,t,'pour',c['today'],y=FY-40); steam(C,t,592,890,.75); words(C,t,[('واليوم،',c['today']+.08)],Y1); hl(C,t,'لأول مرة',w('today',28.86),Y2)
