@@ -66,10 +66,10 @@ def lst(C,t,t0,cross=None,dx=0):
         if t>AT[k]:
             tx,l,_=text(s,'b',58,INK); a=eo(pr(t,AT[k],.25)); draw(C,tx,LX+dx+250-l/2-62,y+6*(1-a),a=a,rot=1.5,anchor='c'); cv2.rectangle(C,(LX+dx+222,y-24),(LX+dx+270,y+24),TEAL,6,cv2.LINE_AA)
         if cross: strike(C,LX+dx-20,y-4,470,eo(pr(t,cross+i*.14,.16)))
-c=dict(s=0,l=A['i2']+.95,d2=A['day2']-.15,m=A['moh']-.1,one=A['one']-.12,rn=A['rn']-.08,nt=A['notif']-.06,hot=A['hot']-.1,wi=A['wish']-.12,cta=A['cta1']-.22)
+c=dict(s=0,l=A['r1']-.42,d2=A['day2']-.15,m=A['moh']-.1,one=A['one']-.12,rn=A['rn']-.08,nt=A['notif']-.06,hot=A['hot']-.1,wi=A['wish']-.12,cta=A['cta1']-.22)
 def frame(t):
     if t<c['l']:
-        C=night(t); digits(C,t,0,640,.92); person(C,t,'h_stand',0,540,1790,.8,pop=False); rain(C,t); words(C,t,[('كل',0),('راس',.2),('سنة…',.45)],330,74,CREAM) if t<c['l'] else None; hl(C,t,'نفس القرارات',fr('i2',.45),462,size=104)
+        C=night(t); digits(C,t,0,665,.92); person(C,t,'h_stand',0,540,1790,.8,pop=False); rain(C,t); words(C,t,[('كل',0),('راس',.35),('سنة…',.58)] if t<A['i2']-.05 else [('أبو كرم',A['i2']),('بيكتب',w('i2',1.74))],330,74,CREAM); hl(C,t,'نفس القرارات',w('i2',2.22),462,size=104)
     elif t<c['d2']:
         C=night(t); r=max([k for k in ('r1','r2','r3') if t>=AT[k]-.08] or ['r0']); pose={'r0':'h_cross','r1':'h_sip','r2':'run','r3':'h_present'}[r]; t0=c['l'] if r=='r0' else AT[r]-.08
         if pose=='run': run(C,t,'h_run',235,1690,.62)
@@ -90,7 +90,7 @@ def frame(t):
     elif t<c['wi']:
         C=night(t); person(C,t,'h_sip',c['hot'],540,1770,.9); words(C,t,[('وقهوتك',AT['hot'])],330,76,CREAM); hl(C,t,'بتضلّ سخنة',fr('hot',.45),470,size=124)
     elif t<c['cta']:
-        C=night(t); digits(C,t,c['wi'],700,.92); person(C,t,'h_present',c['wi'],540,1800-20*abs(math.sin(t*5)),.82); rain(C,t,46); confetti(C,t,AT['wish']+.3,540,900); words(C,t,[('كل سنة',AT['wish'])],330,76,CREAM); hl(C,t,'وصوتك بخير!',fr('wish',.4),465,size=122)
+        C=night(t); digits(C,t,c['wi'],700,.92); confetti(C,t,AT['wish']+.3,540,900); person(C,t,'h_present',c['wi'],540,1800-20*abs(math.sin(t*5)),.82); rain(C,t,46); words(C,t,[('كل سنة',AT['wish'])],330,76,CREAM); hl(C,t,'وصوتك بخير!',fr('wish',.4),465,size=122)
     else: C=BG['d'].copy(); rain(C,t,22); cta(C,t,c['cta'],'h_present',1850,s=.68)
     if t<c['cta']: kit3b.HLH=1.42
     return punch(C,t,c.values())

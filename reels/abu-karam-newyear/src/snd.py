@@ -81,7 +81,7 @@ if R=='y':
     def boom(t,g=.13): add(thud(g),t); [add(f(rng.normal(0,1,500),7000)*np.exp(-np.arange(500)/90)*.05,t+.12+rng.uniform(0,.5)) for _ in range(14)]
     for t in (.35,1.75,3.15): boom(t)
     for i in range(4): add(bub(.13,.9+.1*i),.02+i*.09)
-    add(air(.4,.1,300,1500),A['i2']+.8); add(paper(.4,.12),A['i2']+.95)
+    add(air(.4,.1,300,1500),A['r1']-.55); add(paper(.4,.12),A['r1']-.42)
     for k in ('r1','r2','r3'): add(bub(.15),A[k]-.05); [add(f(rng.normal(0,1,1500),5200)*np.hanning(1500)*.035,A[k]+.05+i*.09) for i in range(6)]
     steps(A['r2'],A['r2']+1.9,8,.07); add(paper(.3,.14),A['day2']-.12); add(thud(.2),A['day2']+.05)
     M=A['moh']; add(thud(.42),M); add(air(1.4,.14,300,2200),M-.05); [add(paper(.14,.16),M+.55+i*.14) for i in range(3)]; add(thud(.45),M+1.12)
