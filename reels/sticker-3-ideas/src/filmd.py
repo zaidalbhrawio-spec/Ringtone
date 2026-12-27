@@ -34,7 +34,8 @@ def frame(t):
         else: draw(C,SP['moh'],540+7*math.sin(t*60),440+5*math.cos(t*53),s=.5+.6*back(pr(t,m-.05,.35),2)+.08*pr(t,m,1.3),rot=-5,anchor='c'); C=shake(C,t,m,22,1.2)
     elif t<c['pr']: person(C,t,('bsick',900),0,330,1640,.92,amp=4,pop=False); person(C,t,('docear',1040),c['ex'],800,1650,.98); words(C,t,[('فحصته…',A['exam'])],Y1,72); hl(C,t,'الصوت مبحوح',A['voice'],Y2,size=120,col=CORAL)
     elif t<c['lv']:
-        person(C,t,('bsick',900),0,540+5*math.sin(t*44),1760,.78,amp=4,pop=False); q=eo(pr(t,A['press_'],1.1)); draw(C,SP['gauge'],540,840,s=back(pr(t,c['pr'],.35),1.4),anchor='c'); a=math.radians(180+168*q+3*math.sin(t*50)*q); cv2.line(C,(540,955),(int(540+240*math.cos(a)),int(955+240*math.sin(a))),INK,16,cv2.LINE_AA); cv2.circle(C,(540,955),26,INK,-1,cv2.LINE_AA)
+        person(C,t,('bsick',900),0,540+5*math.sin(t*44),1760,.78,amp=4,pop=False); q=eo(pr(t,A['press_'],1.1)); gs=back(pr(t,c['pr'],.35),1.4); draw(C,SP['gauge'],540,840,s=gs,anchor='c'); a=math.radians(180+168*q+3*math.sin(t*50)*q); gy=int(840+115*gs)
+        if gs>.05: cv2.line(C,(540,gy),(int(540+240*gs*math.cos(a)),int(gy+240*gs*math.sin(a))),INK,max(1,int(16*gs)),cv2.LINE_AA); cv2.circle(C,(540,gy),max(1,int(26*gs)),INK,-1,cv2.LINE_AA)
         words(C,t,[('الضغط',A['press_']),('عالي',w('press_',11.66))],Y1,72); hl(C,t,'على الكاونتر',w('press_',12.04),Y2,size=116,col=CORAL)
     elif t<c['di']:
         person(C,t,('bsick',900),0,300,1640,.98,amp=4,pop=False); tl_=c['lv']
