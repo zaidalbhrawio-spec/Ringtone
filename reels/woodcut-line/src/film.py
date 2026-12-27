@@ -45,7 +45,7 @@ def ground(c,y,x=-60):
     c.save(); p=skia.Path(); p.moveTo(-10,H+10); p.lineTo(-10,y); [p.lineTo(i*60,y+10*math.sin(i*.8)+6*math.sin(i*2.1+1)) for i in range(20)]; p.lineTo(W+10,H+10); p.close(); c.clipPath(p,True); c.drawImage(TX['ground'],x,y-30); c.restore()
 def sky(c,x,y,k=1.,a=1.): c.save(); c.translate(x,y); c.scale(k,k); c.drawImage(TX['sky'],0,0,LIN,skia.Paint(Alphaf=a)); c.restore()
 # ---------- text
-F={False:'/tmp/w/f/Tajawal-Bold.ttf',True:'/tmp/w/f/ArefRuqaa-Bold.ttf'}; _w={}
+F={False:'/tmp/w/f/Tajawal-Medium.ttf',True:'/tmp/w/f/ArefRuqaa-Bold.ttf'}; _w={}
 def word(s,acc,size,c):
     k=(s,acc,size,c)
     if k not in _w:
