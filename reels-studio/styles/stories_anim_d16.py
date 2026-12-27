@@ -58,27 +58,26 @@ def d1(im, t):
     for k, o in enumerate(O1): slide(im, o, W / 2, 1000 + k * 200, t, 1.0 + k * 0.25)
     if t > 2.2: place(im, F1, W / 2, 1640, 1 + 0.05 * math.sin(t * 5))
 
-# 2 13:15 r37 teaser: offer card slides onto the waiting customer's phone
+# 2 13:15 ghayeb teaser: the regular customer's seat goes empty
 BG2 = Image.new("RGBA", (W, H), CHARCOAL + (255,))
-T2 = text_sprite("وقت الانتظار", 104, LIGHT); T2b = text_sprite("بيصير بيعة زيادة", 92, LIME)
-PH = Image.new("RGBA", (560, 900)); dp = ImageDraw.Draw(PH)
-dp.rounded_rectangle([0, 0, 559, 899], 70, fill=(60, 60, 66)); dp.rounded_rectangle([24, 24, 535, 875], 52, fill=(245, 245, 240))
-place(PH, text_sprite("طلبك رقم", 50, CHARCOAL, pad=4), 280, 140); place(PH, text_sprite("47", 150, TEAL, pad=4), 280, 270)
-place(PH, text_sprite("بيتحضّر…", 46, (120, 120, 120), pad=4), 280, 400)
-OFF = Image.new("RGBA", (460, 300)); do = ImageDraw.Draw(OFF)
-do.rounded_rectangle([0, 0, 459, 299], 34, fill=TEAL)
-place(OFF, text_sprite("عرض اليوم", 50, LIME, pad=4), 230, 70); place(OFF, text_sprite("كيكة مع قهوتك", 52, LIGHT, pad=4), 230, 150)
-ADD = pill(300, 80, LIME, "أضيف", 44, TEAL); place(OFF, ADD, 230, 245)
+T2 = text_sprite("زبونك الدائم", 104, LIGHT); T2b = text_sprite("وين اختفى؟", 104, LIME)
+def guy(col):
+    im = Image.new("RGBA", (220, 330)); d = ImageDraw.Draw(im)
+    d.ellipse([60, 0, 160, 100], fill=col); d.rounded_rectangle([20, 115, 200, 330], 70, fill=col); return im
+GUY = guy((42, 107, 107))
+CHAIR = Image.new("RGBA", (260, 300)); dc = ImageDraw.Draw(CHAIR)
+dc.rounded_rectangle([30, 0, 230, 150], 26, fill=(120, 80, 50)); dc.rectangle([20, 150, 240, 185], fill=(120, 80, 50))
+dc.rectangle([35, 185, 60, 300], fill=(120, 80, 50)); dc.rectangle([200, 185, 225, 300], fill=(120, 80, 50))
+DAYS = [text_sprite(x, 56, LIGHT) for x in ("الأحد", "الإثنين", "الثلاثاء")]
 F2 = pill(560, 130, LIME, "الريل نزل", 64, TEAL)
 def d2(im, t):
-    pop(im, T2, W / 2, 300, t, 0.2, float_amp=0); pop(im, T2b, W / 2, 430, t, 0.5, float_amp=0)
-    q = eo(prog(t, 0.6, 1.1))
-    if q <= 0: return
-    cy = 1030 + (1 - q) * 300
-    place(im, PH, W / 2, cy, alpha=q)
-    oq = eo(prog(t, 1.8, 2.3))
-    if oq > 0: place(im, OFF, W / 2 + (1 - oq) * 600, cy + 230, 1 + (0.04 * math.sin(t * 6) if t > 2.6 else 0))
-    if t > 3.4: place(im, F2, W / 2, 1720, 1 + 0.05 * math.sin(t * 5))
+    pop(im, T2, W / 2, 330, t, 0.2, float_amp=0); pop(im, T2b, W / 2, 460, t, 0.5, float_amp=0)
+    pop(im, CHAIR, W / 2, 1060, t, 0.7, float_amp=0)
+    a = 1 - prog(t, 2.6, 3.6)
+    if t > 0.9 and a > 0: place(im, GUY, W / 2, 900, alpha=min(1, (t - 0.9) * 3) * a)
+    k = min(2, int(max(0, t - 1.4) / 0.8))
+    if t > 1.4: place(im, DAYS[k], W / 2, 1320)
+    if t > 4.0: place(im, F2, W / 2, 1600, 1 + 0.05 * math.sin(t * 5))
 
 # 3 16:00 this-or-that: cash or card
 BG3 = Image.new("RGBA", (W, H), TEAL + (255,))
