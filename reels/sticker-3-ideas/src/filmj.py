@@ -45,7 +45,7 @@ def frame(t):
         f=A['r2c']
         if t<f-.08:
             for n,x,k in (('c2',900,'r2'),('c1',165,'r2b')): person(C,t,(n,820),A[k]-.1 if n=='c1' else 0,x,1700,.78,pop=(n=='c1')) if (n=='c2' or t>A['r2b']-.1) else None
-            x=1300-(1300-700)*eo(pr(t,c['r2'],.7)) if t<A['r2b']-.05 else 700-110*eo(pr(t,A['r2b']-.05,.5)); run(C,t,('runner',1000),x-60,1640,.82,16+4*pr(t,A['r2b'],1)); words(C,t,[('لحق',A['r2']),('أول زبون',w('r2',14.16)),('وثاني زبون…',A['r2b'])],Y1,66)
+            x=1300-(1300-700)*eo(pr(t,c['r2'],.7)) if t<A['r2b']-.05 else 700-110*eo(pr(t,A['r2b']-.05,.5)); run(C,t,('runner',1000),x-60,1640,.82,16+4*pr(t,A['r2b'],1)); words(C,t,[('لحق',A['r2']),('أول زبون',w('r2',.48)),('وثاني زبون…',A['r2b'])],Y1,66)
         else:
             p=eo(pr(t,f-.08,.2)); ground(C,540,1650,640); draw(C,SP[('fallen',800)],540,1660-260*(1-p),s=1.12,rot=10*(1-p),sy=1-.12*math.sin(math.pi*pr(t,f+.1,.25))+.01*math.sin(t*5)); hl(C,t,'ووقع!',f,Y1+60,size=150,col=CORAL)
             for i in range(4): a=t*4+i*1.57; draw(C,SP['star'],540+240*math.cos(a),850+50*math.sin(a),s=.6,anchor='c')
