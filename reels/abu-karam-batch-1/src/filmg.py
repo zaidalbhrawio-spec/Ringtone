@@ -51,8 +51,8 @@ c=dict(s=0,g2=A['g2']-.12,g2b=A['g2b']-.1,g3=A['g3']-.15,g4=A['g4']-.12,g5=A['g5
 def frame(t):
     if t<c['g2']:
         C=BG['nb'].copy(); rainy(C,t); z=1+.05*t; C=cv2.warpAffine(C,np.float32([[z,0,540*(1-z)],[0,z,1100*(1-z)]]),(W,H),borderMode=cv2.BORDER_REPLICATE)
-        if t<A['g1b']-.08: words(C,t,[('كافيه',0),('الجيران',.4)],310,76,CREAM); hl(C,t,'مليان',w('g1',.86),445,size=134)
-        else: words(C,t,[('وما',A['g1b']),('بيطلع',w('g1b',2.12)),('منه',w('g1b',2.6))],310,76,CREAM); hl(C,t,'صوت!',w('g1b',2.92),445,size=134)
+        if t<A['g1b']-.08: words(C,t,[('كافيه',0),('الجيران',.4)],310,76,CREAM); hl(C,t,'مليان',w('g1',.95),445,size=134)
+        else: words(C,t,[('وما',A['g1b']),('بيطلع',w('g1b',2.04)),('منه',w('g1b',2.52))],310,76,CREAM); hl(C,t,'صوت!',w('g1b',2.84),445,size=134)
     elif t<c['g2b']: C=spot(.6+.4*pr(t,c['g2'],.15)); person(C,t,'f_cross',c['g2'],540,1700,.98); words(C,t,[('أبو كرم',A['g2'])],310,76,CREAM); hl(C,t,'شكّ بالموضوع',w('g2',4.46),445,size=112)
     elif t<c['g3']:
         C=BG['st'].copy(); u=pr(t,c['g2b'],c['g3']-c['g2b']); rainy(C,t); b=abs(math.sin(t*7)); draw(C,SP['f_search'],900-420*eio(u),1690-20*b,s=.98,rot=2*math.sin(t*7)); draw(C,SP['bush'],230,2010,s=1.5); draw(C,SP['bush'],890,2040,s=1.4,flip=True); words(C,t,[('وراح',A['g2b'])],310,76,CREAM); kit3b.HLH=1.85; hl(C,t,'يتجسّس',w('g2b',6.02),455,size=128); kit3b.HLH=1.42
