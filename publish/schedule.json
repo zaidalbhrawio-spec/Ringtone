@@ -700,6 +700,13 @@
    "caption": ""
   },
   {
+   "id": "2026-12-30-1200-story",
+   "amman_time": "2026-12-30T12:00",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/13f9dbff8ae94efb4d09c81459ff68ae1854749d/stories/2026-12-30/story1.mp4",
+   "caption": ""
+  },
+  {
    "id": "2026-12-30-1300",
    "amman_time": "2026-12-30T13:00",
    "type": "REEL",
@@ -717,6 +724,13 @@
    "note": "أبو كرم highlight story"
   },
   {
+   "id": "2026-12-30-1600-story",
+   "amman_time": "2026-12-30T16:00",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/13f9dbff8ae94efb4d09c81459ff68ae1854749d/stories/2026-12-30/story3.mp4",
+   "caption": ""
+  },
+  {
    "id": "2026-12-30-1800",
    "amman_time": "2026-12-30T18:00",
    "type": "REEL",
@@ -724,6 +738,13 @@
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/21f3a9a1a4571be4e77d75a52382fc90cde38325/reels/follow-card/1_pixel_game_over_follow.mp4",
    "caption": "تابع رنّة 🔔 كل يوم فكرة بتريّح محلك وقت الزحمة\n\nزبونك خسر… قبل ما يشرب قهوته 🎮\nلما الطلب يجهز والزبون ما يسمع النداء، القهوة بتبرد والزبون ما بيرجع.\nمع رنّة: الزبون بيقعد مرتاح، ولما يجهز طلبه بيوصله إشعار على تليفونه.\nاكتب «رنّة» بالكومنت وجرّبها ببلاش لمحلك 👇\n#رنة #كافيهات_عمان #مطاعم_الأردن #أصحاب_المحلات #الأردن #عمان",
    "note": "Approved by Zaid 21 Dec (re-voiced with tashkeel). 3 Jan 1 PM left free for «رسالة من موظفك». Reordered 28 Dec (Zaid: one 3D + one other style per day)."
+  },
+  {
+   "id": "2026-12-30-1815-story",
+   "amman_time": "2026-12-30T18:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/13f9dbff8ae94efb4d09c81459ff68ae1854749d/stories/2026-12-30/story4.mp4",
+   "caption": ""
   },
   {
    "id": "2026-12-31-1300",
