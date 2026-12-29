@@ -58,7 +58,7 @@ def frame(t):
         C=BG['st'].copy(); u=pr(t,c['g2b'],c['g3']-c['g2b']); rainy(C,t); b=abs(math.sin(t*7)); draw(C,SP['f_search'],900-420*eio(u),1690-20*b,s=.98,rot=2*math.sin(t*7)); draw(C,SP['bush'],230,2010,s=1.5); draw(C,SP['bush'],890,2040,s=1.4,flip=True); words(C,t,[('وراح',A['g2b'])],310,76,CREAM); kit3b.HLH=1.85; hl(C,t,'يتجسّس',w('g2b',6.02),455,size=128); kit3b.HLH=1.42
     elif t<c['g6']:
         n=1 if t<c['g4'] else 2 if t<c['g5'] else 3; pan=0 if n==1 else 1 if n==2 else (2 if t<c['g5c'] else 3); t0=(c['g3'],c['g4'],c['g5'])[n-1]; C=inside(t,pan); e=1-eo(pr(t,t0,.35)); dx=int(300*e+10*math.sin(t*1.6)); dy=int(8*math.sin(t*2.3)); C=binoc(cv2.warpAffine(C,np.float32([[1,0,dx],[0,1,dy]]),(W,H),borderMode=cv2.BORDER_REPLICATE)); popin(C,t,'n%d_'%n,(A['g3'],A['g4'],A['g5'])[n-1]-.05,540,330,rot=-2,wob=.8)
-        if n==1: hl(C,t,'الزباين قاعدين',A['g3b'],495,size=112)
+        if n==1: hl(C,t,'الزباين مرتاحين',A['g3b'],495,size=112)
         elif n==2: hl(C,t,'ولا حدا بينادي',A['g4b'],495,size=112)
         elif pan==2: hl(C,t,'تليفون بيرنّ',A['g5b'],495,size=116)
         else: hl(C,t,'وزبون بيقوم مبسوط',A['g5c'],495,size=100)

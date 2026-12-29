@@ -21,7 +21,7 @@ def setup():
     for x in (80,790): g.rectangle(sc(x,250,x+34,469),fill=(140,92,58))
     SP['tbl']=sticker(fin(im),border=8)
     SP['t47']=tag('طلب 47، جاهز!',100,LIME,padx=44,pady=20,tail='l'); SP['salt']=tag('الملح؟',88,CORAL,padx=44,tail='l'); SP['moh']=tag('يا محمااااد!',104,CORAL,padx=42,pady=20,tail='r')
-    im,g=canvas(420,520); g.polygon(sc(0,0,420,0,420,500,385,470,350,500,315,470,280,500,245,470,210,500,175,470,140,500,105,470,70,500,35,470,0,500),fill=(255,254,246)); g.text(sc(210,64),'طلب 48',font=font('b',72*S2),fill=INK,anchor='mm',direction='rtl'); g.line(sc(30,120,390,120),fill=(170,170,160),width=6); g.text(sc(385,190),'1 × ملح',font=font('b',64*S2),fill=INK,anchor='rm',direction='rtl'); g.text(sc(385,290),'للست أم كرم',font=font('b',50*S2),fill=(110,110,104),anchor='rm',direction='rtl'); g.text(sc(210,395),'5 دقايق',font=font('b',76*S2),fill=RED,anchor='mm',direction='rtl'); SP['tick']=sticker(fin(im),border=5)
+    im,g=canvas(420,520); g.polygon(sc(0,0,420,0,420,500,385,470,350,500,315,470,280,500,245,470,210,500,175,470,140,500,105,470,70,500,35,470,0,500),fill=(255,254,246)); g.text(sc(210,64),'طلب 48',font=font('b',72*S2),fill=INK,anchor='mm',direction='rtl'); g.line(sc(30,120,390,120),fill=(170,170,160),width=6); g.text(sc(385,190),'1 × ملح',font=font('b',64*S2),fill=INK,anchor='rm',direction='rtl'); g.text(sc(385,290),'للست أم كرم',font=font('b',50*S2),fill=(110,110,104),anchor='rm',direction='rtl'); g.text(sc(210,395),'عالنار',font=font('b',76*S2),fill=RED,anchor='mm',direction='rtl'); SP['tick']=sticker(fin(im),border=5)
     # bed
     im,g=canvas(1000,760); g.rounded_rectangle(sc(20,0,980,420),60*S2,fill=(150,96,66)); g.rounded_rectangle(sc(50,30,950,400),44*S2,fill=(176,116,80)); g.rounded_rectangle(sc(240,150,760,400),80*S2,fill=(250,250,255)); SP['bedb']=sticker(fin(im),border=6)
     im,g=canvas(1000,520); g.rounded_rectangle(sc(0,30,999,519),70*S2,fill=(0,92,92)); g.rounded_rectangle(sc(0,30,999,150),56*S2,fill=(236,240,232))
@@ -49,10 +49,10 @@ def frame(t):
         else: waves(C,t,560,960,180,(255,226,160),WALL,mx=240); popin(C,t,'t47',A['b4'],540,430,rot=-3,s=1.05); C=shake(C,t,A['b4'],10,.5)
     elif t<c['b6']:
         C=BG['r'].copy(); g=c['b5b']; person(C,t,'c1',c['b5'],300 if t<g else 235,1660,1.12)
-        if t<g: draw(C,SP['tbl'],540,1840,s=1.12); popin(C,t,'salt',w('b5',10.12),660,720,rot=5,s=1.15); words(C,t,[('مرته',A['b5'])],320,76,CREAM); hl(C,t,'طلبت الملح',w('b5',9.95),455,size=120)
+        if t<g: draw(C,SP['tbl'],540,1840,s=1.12); popin(C,t,'salt',w('b5',.7),660,720,rot=5,s=1.15); words(C,t,[('مرته',A['b5'])],320,76,CREAM); hl(C,t,'طلبت الملح',w('b5',.3),455,size=120)
         else:
-            person(C,t,'tablet',g,840,1660,.92); draw(C,SP['tbl'],540,1840,s=1.12); words(C,t,[('خمس',w('b5b',11.4)),('دقايق',w('b5b',11.72))],320,76,CREAM); kit3b.HLH=1.7; hl(C,t,'وبيجهز!',w('b5b',12.2),460,size=122); kit3b.HLH=1.42
-            k=eo(pr(t,w('b5b',11.6),.5)); 
+            person(C,t,'tablet',g,840,1660,.92); draw(C,SP['tbl'],540,1840,s=1.12); words(C,t,[('ردّ عليها:',A['b5b']),('حاضر!',w('b5b',2.44))],320,76,CREAM); kit3b.HLH=1.7; hl(C,t,'طلبك بيجهز!',w('b5b',3.5),460,size=118); kit3b.HLH=1.42
+            k=eo(pr(t,w('b5b',2.6),.5)); 
             if k>0: draw(C,SP['tick'],530,1300-90*k,s=.66*k,rot=-7+2*math.sin(t*2),anchor='c')
     elif t<c['b7']:
         C=BG['nt'].copy(); m=A['moh']; y=t>=c['m']

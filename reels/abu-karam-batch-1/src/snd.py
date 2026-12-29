@@ -100,7 +100,7 @@ if R=='b':
     m=music(96,((60,64,67),(57,60,64),(62,65,69),(67,71,74)),[7,4,0,4,9,7,4,2]); beats(0,A['b6']-.2,96); beats(A['b8'],A['b9']-.15,96); beats(A['cta1'],END-1.2,96)
     steps(0,.8,5,.08); g=w('b2',2.72); add(air(.4,.14,2400,400),g-.42); add(thud(.55),g); [add(lib.tick(.05,1800+90*i),g+.04+i*.05) for i in range(5)]
     [add(blip(.028,2600+300*i,30),A['b3']+.05+i*.11) for i in range(5)]; add(thud(.3),A['b4']); add(air(.8,.1,300,1800),A['b4']-.05); add(blip(.05,1568,9),A['b4']+.02)
-    add(bub(.15,.8),w('b5',10.12)); [add(f(rng.normal(0,1,1200),5200)*np.hanning(1200)*.05,w('b5b',11.6)+i*.06) for i in range(7)]
+    add(bub(.15,.8),w('b5',.7)); [add(f(rng.normal(0,1,1200),5200)*np.hanning(1200)*.05,w('b5b',2.6)+i*.06) for i in range(7)]
     def snore(t0): n=int(.8*SR); add(f(rng.normal(0,1,n),420)*np.sin(np.pi*np.linspace(0,1,n))**2*(.6+.4*np.sign(np.sin(2*np.pi*26*np.arange(n)/SR)))*.16,t0)
     snore(A['b6']-.1); snore(A['b6']+1.); M=A['moh']; add(thud(.5),M); add(air(1.4,.14,300,2200),M-.05); [add(lib.tick(.05,700+70*i),M+.1+i*.09) for i in range(8)]
     g=w('b7',16.0); add(air(.7,.16,400,2600),g); ding(A['b8']-.03,(659,784,988)); q=w('b8b',19.5); add(lib.tick(.2,1100),q); add(lib.chime(.3),q+.3); snore(A['b9']+.35); snore(A['b9']+1.45); end(); finish(m,win(A['b6']-.15,A['b7']-.1)+win(A['b9']-.15,A['cta1']-.25))
