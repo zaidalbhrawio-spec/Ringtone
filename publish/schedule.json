@@ -747,6 +747,13 @@
    "caption": ""
   },
   {
+   "id": "2026-12-31-1200-story",
+   "amman_time": "2026-12-31T12:00",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/812dfcb972e1caac8c0d399d4bfcc0212d9e14cf/stories/2026-12-31/story1.mp4",
+   "caption": ""
+  },
+  {
    "id": "2026-12-31-1300",
    "amman_time": "2026-12-31T13:00",
    "type": "REEL",
@@ -756,6 +763,20 @@
    "note": "Zaid approved 28 Dec (أبو كرم), priority"
   },
   {
+   "id": "2026-12-31-1315-story",
+   "amman_time": "2026-12-31T13:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/812dfcb972e1caac8c0d399d4bfcc0212d9e14cf/stories/2026-12-31/story2.mp4",
+   "caption": ""
+  },
+  {
+   "id": "2026-12-31-1600-story",
+   "amman_time": "2026-12-31T16:00",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/812dfcb972e1caac8c0d399d4bfcc0212d9e14cf/stories/2026-12-31/story3.mp4",
+   "caption": ""
+  },
+  {
    "id": "2026-12-31-1800",
    "amman_time": "2026-12-31T18:00",
    "type": "REEL",
@@ -763,6 +784,13 @@
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/21f3a9a1a4571be4e77d75a52382fc90cde38325/reels/follow-card/laylet_ras_elseneh_2027_v2_follow.mp4",
    "caption": "تابع رنّة 🔔 كل يوم فكرة بتريّح محلك وقت الزحمة\n\nالليلة الوحيدة اللي مسموح فيها للكل يصرّخ بمحلك 🎉\n5، 4، 3، 2، 1… وأهلاً 2027!\n\nبس باقي السنة؟ موظفك مش لازم يصرّخ ولا اسم. مع رنّة بيكبس «جاهز»، وتليفون الزبون بيرنّ لحاله. بدون تطبيق وبدون أجهزة.\n\nابدأ السنة صح: شهر تجربة ببلاش لمحلك وبدون أي التزام 🎁\nاكتب «رنّة» بالكومنت وبنحكي معك 💬\n\nكل عام وإنتو بخير 💚 ابعتها لصاحب كافيه بتعرفه\n\n#رنة #راس_السنة #سنة_2027 #كافيهات_عمان #مطاعم_عمان #اصحاب_المطاعم #كوفي_شوب #عمان #الأردن",
    "note": "New Year reel, Zaid approved 25 Dec; must publish 31 Dec only. Replaced 3d-law_3indi_mat3am (moved to 2027-01-09-1800). v2 Arabic fix 25 Dec. Reordered 28 Dec (Zaid: one 3D + one other style per day)."
+  },
+  {
+   "id": "2026-12-31-1815-story",
+   "amman_time": "2026-12-31T18:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/812dfcb972e1caac8c0d399d4bfcc0212d9e14cf/stories/2026-12-31/story4.mp4",
+   "caption": ""
   },
   {
    "id": "2027-01-01-1300",
