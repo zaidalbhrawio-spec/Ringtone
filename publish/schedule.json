@@ -793,6 +793,13 @@
    "caption": ""
   },
   {
+   "id": "2027-01-01-1200-story",
+   "amman_time": "2027-01-01T12:00",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/f05245ad1e9d128097107d6fde795d4079104d80/stories/2027-01-01/story1.mp4",
+   "caption": ""
+  },
+  {
    "id": "2027-01-01-1300",
    "amman_time": "2027-01-01T13:00",
    "type": "REEL",
@@ -802,6 +809,20 @@
    "note": "Zaid approved 28 Dec (موافق نزل الاثنين)"
   },
   {
+   "id": "2027-01-01-1315-story",
+   "amman_time": "2027-01-01T13:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/f05245ad1e9d128097107d6fde795d4079104d80/stories/2027-01-01/story2.mp4",
+   "caption": ""
+  },
+  {
+   "id": "2027-01-01-1600-story",
+   "amman_time": "2027-01-01T16:00",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/f05245ad1e9d128097107d6fde795d4079104d80/stories/2027-01-01/story3.mp4",
+   "caption": ""
+  },
+  {
    "id": "2027-01-01-1800",
    "amman_time": "2027-01-01T18:00",
    "type": "REEL",
@@ -809,6 +830,13 @@
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/21f3a9a1a4571be4e77d75a52382fc90cde38325/reels/follow-card/law_3indi_3iyada_follow.mp4",
    "caption": "لو عندك عيادة… ليش المريض قاعد بغرفة الانتظار خايف يروح دوره؟ 🤔\n\nمع رنّة: المريض بيمسح الكود، بيشوف رقم دوره وكم مريض قبله، وبيقدر يستنى برّا براحته. ولما يقرّب دوره بتوصله رنّة على تليفونه 🔔\n\nجرّب رنّة ببلاش لعيادتك، الرابط بالبايو 👆\nاكتب «رنّة» بالكومنت وبنحكي معك.\nابعته لدكتور بتعرفه 👇\n\n#رنة #عيادات_عمان #عمان #الأردن #صاحب_مشروع #عيادة #دكتور",
    "note": "3D reel approved by Zaid 20 Dec (extra 9 PM slot). Shifted 2 days: 23/24 Dec 9 PM already taken by other approved 3D reels. Moved off 9 PM: Zaid 20 Dec wants 2 reels/day only. Reordered 28 Dec (Zaid: one 3D + one other style per day)."
+  },
+  {
+   "id": "2027-01-01-1815-story",
+   "amman_time": "2027-01-01T18:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/f05245ad1e9d128097107d6fde795d4079104d80/stories/2027-01-01/story4.mp4",
+   "caption": ""
   },
   {
    "id": "2027-01-02-1300",
