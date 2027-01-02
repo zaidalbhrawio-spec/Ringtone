@@ -885,6 +885,13 @@
    "caption": ""
   },
   {
+   "id": "2027-01-03-1200-story",
+   "amman_time": "2027-01-03T12:00",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/b588060ba47cf7463cb28a35d461a5a16ecc32fa/stories/2027-01-03/story1.mp4",
+   "caption": ""
+  },
+  {
    "id": "2027-01-03-1300",
    "amman_time": "2027-01-03T13:00",
    "type": "REEL",
@@ -894,6 +901,20 @@
    "note": "Zaid approved 28 Dec (أبو كرم), priority"
   },
   {
+   "id": "2027-01-03-1315-story",
+   "amman_time": "2027-01-03T13:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/b588060ba47cf7463cb28a35d461a5a16ecc32fa/stories/2027-01-03/story2.mp4",
+   "caption": ""
+  },
+  {
+   "id": "2027-01-03-1600-story",
+   "amman_time": "2027-01-03T16:00",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/b588060ba47cf7463cb28a35d461a5a16ecc32fa/stories/2027-01-03/story3.mp4",
+   "caption": ""
+  },
+  {
    "id": "2027-01-03-1800",
    "amman_time": "2027-01-03T18:00",
    "type": "REEL",
@@ -901,6 +922,13 @@
    "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/21f3a9a1a4571be4e77d75a52382fc90cde38325/reels/follow-card/usbu3_bidun_wala_ism_follow.mp4",
    "caption": "تابع رنّة 🔔 كل يوم فكرة بتريّح محلك وقت الزحمة\n\n3 زباين اسمهم محمد… والباريستا نادى «محمد!» 😅\n\nقررنا نجرّب أسبوع كامل بدون ولا اسم: كل زبون بيمسح الكود وبياخذ رقم، ولما يجهز طلبه بيرنّ تليفونه هو بس 🔔\nبآخر الأسبوع؟ ولا غلطة بطلب.\n\nجرّب رنّة ببلاش لمحلك، الرابط بالبايو 👆\nاكتب «رنّة» بالكومنت وبنحكي معك.\nمنشن صاحبك اللي اسمه محمد 👇\n\n#رنة #كافيهات_عمان #مطاعم_عمان #عمان #الأردن #صاحب_مشروع #قهوة",
    "note": "3D reel approved by Zaid 19 Dec (extra 9 PM slot). Moved off 9 PM: Zaid 20 Dec wants 2 reels/day only. Reordered 28 Dec (Zaid: one 3D + one other style per day)."
+  },
+  {
+   "id": "2027-01-03-1815-story",
+   "amman_time": "2027-01-03T18:15",
+   "type": "STORY",
+   "video_url": "https://raw.githubusercontent.com/zaidalbhrawio-spec/Ringtone/b588060ba47cf7463cb28a35d461a5a16ecc32fa/stories/2027-01-03/story4.mp4",
+   "caption": ""
   },
   {
    "id": "2027-01-04-1300",
